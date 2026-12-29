@@ -119,14 +119,14 @@ export class HUD {
     this.el.rArc.setAttribute('d', p > 0.001 ? arcPath(60, 60, 21, -90, -90 + p * 360) : '');
 
     // ---- interaction prompt
-    const st = g.mode === 'walk' ? g.player.station : null;
+    const st = g.mode === '걷기' ? g.player.station : null;
     const showPrompt = !uiOpen && (st || g.mode === 'pilot');
     this.el.prompt.classList.toggle('hidden', !showPrompt);
     if (showPrompt) {
-      const key = g.input.hasTouch ? 'USE' : 'E';
+      const key = g.input.hasTouch ? '사용' : 'E';
       this.el.promptKey.textContent = key;
       if (g.mode === 'pilot') {
-        this.el.promptLabel.textContent = 'LEAVE THE HELM';
+        this.el.promptLabel.textContent = '조타석에서 일어나기';
         this.el.promptHint.textContent = '';
       } else {
         this.el.promptLabel.textContent = st.label;
@@ -159,27 +159,27 @@ export class HUD {
       this._canLand = canLand;
       let keys;
       if (uiOpen) {
-        keys = [['ESC', 'close'], ['J', 'fold to target']];
+        keys = [['ESC', '닫기'], ['J', '목표로 폴드']];
       } else if (g.landed) {
         /* The ground has its own controls and used to borrow the flight row,
            which advertised a throttle, a scanner and an autopilot to somebody
            standing on a planet. */
         keys = g.landed.onFoot
-          ? [['WASD', 'walk'], ['MOUSE', 'look'], ['SHIFT', 'run'], ['E', 'board'], ['L', 'lift off']]
-          : [['E', 'step out'], ['L', 'lift off'], ['TAB', 'archive']];
-      } else if (g.mode === 'walk') {
-        keys = [['WASD', 'move'], ['MOUSE', 'look'], ['E', 'use'], ['SHIFT', 'run'],
-          ['V', 'outside view']];
+          ? [['WASD', '걷기'], ['MOUSE', '시선'], ['SHIFT', '달리기'], ['E', '탑승'], ['L', '이륙']]
+          : [['E', '내리기'], ['L', '이륙'], ['TAB', '기록']];
+      } else if (g.mode === '걷기') {
+        keys = [['WASD', '이동'], ['MOUSE', '시선'], ['E', '사용'], ['SHIFT', '달리기'],
+          ['V', '외부 시점']];
       } else {
         /* V has always existed and has never been on this row, which is most of
            why the view "changed by itself" — the only other things that move it
            are sitting down and standing up. And free-look is quoted with the
            mouse button first: Alt is a modifier the window manager may eat, the
            right button is not, and both have always been wired to it. */
-        keys = [['MOUSE', 'fly'], ['W/S', 'throttle'], ['F', 'scan'], ['G', 'autopilot'],
-          ['J', 'fold'], ['RMB', 'look'], ['V', g.mode === 'exterior' ? 'cockpit' : 'chase cam'],
-          ['E', 'stand']];
-        if (canLand) keys.push(['L', 'land']);
+        keys = [['MOUSE', '비행'], ['W/S', '추력'], ['F', '스캔'], ['G', '자동 항법'],
+          ['J', '폴드'], ['RMB', '시선'], ['V', g.mode === 'exterior' ? '조종석' : '추적 카메라'],
+          ['E', '일어나기']];
+        if (canLand) keys.push(['L', '착륙']);
       }
       this.el.hints.innerHTML = keys.map(([k, v]) => `<span><kbd>${k}</kbd>${v}</span>`).join('');
       this._syncTouchLabels();
@@ -212,10 +212,10 @@ export class HUD {
   }
 
   _syncTouchLabels() {
-    const walk = this.game.mode === 'walk';
+    const walk = this.game.mode === '걷기';
     const map = walk
-      ? { use: 'USE', boost: 'RUN', scan: 'MAP', auto: 'ARC', fold: 'VIEW' }
-      : { use: 'STAND', boost: 'BOOST', scan: 'SCAN', auto: 'AUTO', fold: 'FOLD' };
+      ? { use: '사용', boost: '달리기', scan: '지도', auto: '기록', fold: '시점' }
+      : { use: '일어나기', boost: '부스트', scan: '스캔', auto: '자동', fold: '폴드' };
     document.querySelectorAll('#touchBtns .tb').forEach((b) => {
       const t = map[b.dataset.act];
       if (t) b.textContent = t;

@@ -488,7 +488,7 @@ export class HoloMap {
 
       const label = labelPlane(
         sys.visited ? sys.name.toUpperCase() : sys.designation,
-        sys.visited ? `${sys.starClass.cls}-CLASS` : 'UNCHARTED',
+        sys.visited ? `${sys.starClass.cls}-CLASS` : '미도색',
         sys.visited ? '#dff4ff' : 'rgba(160,200,220,0.8)');
       label.position.set(0.072, 0.021, 0);
       n.add(label);
@@ -678,9 +678,9 @@ export class HoloMap {
 
     this.info.draw((c) => {
       const w = c.w;
-      c.text('STELLAR CARTOGRAPHY', 20, 28, { size: 12, color: DIM, track: 3 });
+      c.text('성도 제작', 20, 28, { size: 12, color: DIM, track: 3 });
       c.line(20, 37, w - 20, 37, DIM, 1, 0.4);
-      c.text(s.visited ? s.name.toUpperCase() : 'UNCHARTED', 20, 74,
+      c.text(s.visited ? s.name.toUpperCase() : '미도색', 20, 74,
         { size: 28, color: s.visited ? '#eafaff' : DIM, track: 0.6 });
       c.text(`${s.designation}  ·  ${s.starClass.cls}-CLASS`, 20, 98,
         { size: 13, color: AM, track: 1.6 });
@@ -689,20 +689,20 @@ export class HoloMap {
         c.text(label, 20, y, { size: 13, color: DIM, track: 2 });
         c.text(val, w - 20, y, { size: 15, color: col, align: 'right' });
       };
-      row('DISTANCE', `${dist.toFixed(1)} ly`, 140);
-      row('FOLD COST', `${Math.round(cost * 100)}%`, 168,
+      row('거리', `${dist.toFixed(1)} ly`, 140);
+      row('폴드 비용', `${Math.round(cost * 100)}%`, 168,
         cost > g.ship.foldCharge ? '#ff8f7a' : '#dff4ff');
-      row('CHARGE', `${Math.round(g.ship.foldCharge * 100)}%`, 196);
-      if (g.resonatorSystems.has(this.sel) && s.visited) row('SIGNAL', 'RESONATOR', 224, AM);
+      row('충전', `${Math.round(g.ship.foldCharge * 100)}%`, 196);
+      if (g.resonatorSystems.has(this.sel) && s.visited) row('신호', '공명기', 224, AM);
 
       const y = c.h - 48;
       if (isCur) {
         c.fill(20, y, w - 40, 36, 'rgba(143,228,255,0.08)');
-        c.text('CURRENT SYSTEM', w / 2, y + 24, { size: 15, color: DIM, align: 'center', track: 2 });
+        c.text('현재 항성계', w / 2, y + 24, { size: 15, color: DIM, align: 'center', track: 2 });
       } else {
         c.fill(20, y, w - 40, 36, canJump ? 'rgba(255,170,110,0.16)' : 'rgba(120,140,150,0.08)');
         c.fill(20, y, 3, 36, canJump ? AM : DIM);
-        c.text(canJump ? 'PRESS  J  TO FOLD' : 'INSUFFICIENT CHARGE', w / 2, y + 24,
+        c.text(canJump ? 'J를 눌러 폴드' : '충전 부족', w / 2, y + 24,
           { size: 15, color: canJump ? '#ffe0c0' : DIM, align: 'center', track: 2 });
       }
     });

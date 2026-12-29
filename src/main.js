@@ -12,7 +12,7 @@ const startBtn = document.getElementById('bootStart');
    the wait reads as a machine coming up rather than as a bar filling. */
 const seqEl = document.getElementById('bootSeq');
 const pctEl = document.getElementById('bootPct');
-const SEQ = ['POWER BUS', 'CORE MEMORY', 'STELLAR CATALOGUE', 'HULL SENSORS', 'FOLD DRIVE', 'OPTICS', 'LIFE SUPPORT'];
+const SEQ = ['전력 버스', '코어 메모리', '항성 목록', '선체 센서', '폴드 드라이브', '광학', '생명 유지'];
 let seqShown = 0;
 function seqTo(p) {
   const want = Math.min(SEQ.length, Math.floor(p * SEQ.length + 0.001));
@@ -74,10 +74,10 @@ function desktopOnly() {
 
   // WebGL2 gate
   const probe = document.createElement('canvas').getContext('webgl2');
-  if (!probe) { fatal('WebGL2 unavailable on this device'); return; }
+  if (!probe) { fatal('이 기기에서는 WebGL2를 사용할 수 없습니다'); return; }
 
   // the carved hull has to be in hand before the ship is built (buildHull is sync)
-  progress(0.02, 'loading hull');
+  progress(0.02, '선체 조립 중');
   await loadHullKit();
 
   let game;
@@ -86,12 +86,12 @@ function desktopOnly() {
     window.__game = game;
     await game.boot();
   } catch (e) {
-    fatal('initialisation failed — see console', e);
+    fatal('초기화 실패 · 콘솔을 확인하십시오', e);
     return;
   }
 
   seqTo(1);
-  status.textContent = 'systems nominal';
+  status.textContent = '시스템 정상';
   bootEl.classList.add('ready');
   startBtn.hidden = false;
 
@@ -108,7 +108,7 @@ function desktopOnly() {
       setTimeout(() => game.hud.narrate(l.text, l.who), 1200 + i * 5200);
     });
     setTimeout(() => {
-      game.hud.log('SCANNER ONLINE', 'ok');
+      game.hud.log('스캐너 온라인', 'ok');
       game.hud.log(`SYSTEM · ${game.system.star.name.toUpperCase()}`);
     }, 900);
   };
@@ -141,7 +141,7 @@ function desktopOnly() {
       if (!RECORD) game.engine.adapt(dt);
     } catch (e) {
       console.error(e);
-      fatal('runtime error — see console', e);
+      fatal('런타임 오류 · 콘솔을 확인하십시오', e);
       throw e;
     }
   }

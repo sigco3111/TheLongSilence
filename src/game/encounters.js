@@ -27,33 +27,33 @@ const HAIL_RANGE = 900;
 
 const LINES = {
   freighter: [
-    ['Survey vessel, you are inside my braking cone. I cannot stop. You can.', 'BULK HAULER'],
-    ['Institute markings. Long way out for a chart-maker.', 'BULK HAULER'],
-    ['Nine hundred tonnes of nothing anyone needs. Same as last run.', 'BULK HAULER'],
-    ['We keep the lanes lit. Nobody keeps them safe. Mind that.', 'BULK HAULER'],
+    ['탐사선, 당신은 내 제동 원뿔 안에 들어왔습니다. 나는 멈출 수 없습니다. 당신은 멈출 수 있습니다.', '대형 화물선'],
+    ['연구소 표식이군요. 지도 만드는 이가 오기엔 먼 곳입니다.', '대형 화물선'],
+    ['아무도 필요로 하지 않는 것 900톤입니다. 지난 항해와 같습니다.', '대형 화물선'],
+    ['우리는 항로에 불을 밝혀 두지. 안전하게 지켜 주는 사람은 없어. 명심하시오.', '대형 화물선'],
   ],
   courier: [
-    ['Courier on schedule. Do not follow me, I have nothing aboard worth it.', 'COURIER'],
-    ['You are the Pale Seeker. They talk about you at the Gate.', 'COURIER'],
-    ['Whatever you are looking for out here — it was gone before we got here.', 'COURIER'],
+    ['정시 운행 중인 파발선입니다. 따라오지 마십시오. 실을 만한 것은 없습니다.', '파발선'],
+    ['당신이 펠 시커군요. 게이트에서 이야기 많이 들었습니다.', '파발선'],
+    ['여기서 찾는 것이 무엇이든, 우리가 오기 전에 이미 떠났습니다.', '파발선'],
   ],
   tug: [
-    ['Working. Keep your wash off my cable.', 'YARD TENDER'],
-    ['Found a hull last month with the coffee still in the cups. Forty thousand years.', 'YARD TENDER'],
-    ['If you are going near the Resonator, do not touch anything. Ask the last one who did.', 'YARD TENDER'],
+    ['작업 중입니다. 추진 흐름을 내 케이블에 붙이지 마십시오.', '정비선'],
+    ['지난달에 선체 하나를 찾았는데 컵에 커피가 그대로 있었습니다. 사만 년인데요.', '정비선'],
+    ['공명기 근처에 갈 거라면 아무것도 만지지 마십시오. 지난번에 만진 사람에게 물어보십시오.', '정비선'],
   ],
   patrol: [
-    ['Pale Seeker, Institute Vigil. Registration confirmed. Carry on.', 'INSTITUTE PATROL'],
-    ['We log everything that moves in this system. Today that is you and four freighters.', 'INSTITUTE PATROL'],
-    ['Chart it, scan it, do not attune to it without telling us first.', 'INSTITUTE PATROL'],
+    ['펠 시커, 연구소 감시선입니다. 등록 확인. 계속하십시오.', '연구소 초계선'],
+    ['이 항성계에서 움직이는 모든 것을 기록합니다. 오늘은 당신과 화물선 넷입니다.', '연구소 초계선'],
+    ['지도에 올리고, 스캔하십시오. 다만 우리에게 먼저 알리지 않고 조율하지는 마십시오.', '연구소 초계선'],
   ],
   drone: [
-    ['<automated survey drone — carrier tone only>', 'CONTACT'],
-    ['<telemetry burst · 4.2 Mb · unencrypted · a mineral survey>', 'CONTACT'],
+    ['<자동 조사 드론 · 반송음만>', '교신'],
+    ['<텔레메트리 버스트 · 4.2 Mb · 비암호 · 광물 조사>', '교신'],
   ],
   station: [
-    ['Pale Seeker, you have the outer berth. Mind the tender traffic.', 'TRAFFIC CONTROL'],
-    ['Welcome in, Seeker. Eleven thousand souls aboard and every one of them wants news.', 'TRAFFIC CONTROL'],
+    ['펠 시커, 외곽 정박석을 쓰십시오. 정비선 통행을 조심하십시오.', '교통 관제'],
+    ['어서 오십시오, 시커. 승선 인원 만 천 명, 모두가 소식을 기다립니다.', '교통 관제'],
   ],
 };
 
@@ -97,8 +97,8 @@ export class Encounters {
     const mote = g.fleet.craft.find((c) => c.faction === 'choir' && !c.hailed);
     if (mote && _v.copy(mote.absPos).sub(shipPos).lengthSq() < (mote.length * 600) ** 2) {
       mote.hailed = true;
-      g.hud.narrate('It does not answer. It changes course, very slightly, to keep you in view.',
-        'UNRESOLVED CONTACT');
+      g.hud.narrate('응답이 없다. 아주 조금, 당신을 시야에 두도록 침로를 바꾼다.',
+        '미확인 접촉체');
       g.audio.ping('resonate');
       this._cool = 14;
     }

@@ -1,0 +1,18 @@
+import { chromium } from 'playwright';
+const URL = process.argv[2] || 'http://localhost:4173/?q=low&post=0&ao=0&msaa=0';
+const b = await chromium.launch({ headless: true, args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required','--hide-scrollbars'] });
+const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
+const t0 = Date.now();
+p.on('pageerror', e => console.log('[pageerror]', e.message));
+p.on('console', m => { if (m.type()==='error') console.log('[err]', m.text().slice(0,160)); });
+await p.goto(URL, { waitUntil: 'domcontentloaded' });
+await p.waitForFunction(() => { const x = document.getElementById('bootStart'); return x && !x.hidden; }, null, { timeout: 100000 });
+console.log('overlay', ((Date.now()-t0)/1000).toFixed(1));
+await p.evaluate(() => document.getElementById('bootStart').click());
+await p.waitForFunction(() => window.__game && window.__game.started, null, { timeout: 100000 });
+console.log('started', ((Date.now()-t0)/1000).toFixed(1));
+await p.waitForTimeout(3000);
+const st = await p.evaluate(() => ({ fps: Math.round(window.__game.engine.fps), q: window.__game.quality }));
+console.log('fps', st.fps, 'quality', st.q);
+await p.screenshot({ path: '/downloads/tls-shots/boot-test.png' });
+await b.close();

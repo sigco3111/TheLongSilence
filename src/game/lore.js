@@ -6,178 +6,178 @@
 
 export const CANTOS = [
   {
-    id: 'canto1', title: 'The First Canto', sub: 'RESONATOR I — ATTUNED',
+    id: 'canto1', title: '제1 칸토', sub: '공명기 I · 조율 완료',
     body: [
-      'We built the listening towers first, before the cities, before the ships.',
-      'Not to speak. To hear.',
-      'For eleven thousand years we heard nothing, and called it loneliness. Then we learned to listen correctly, and heard everything, and called it something else.',
+      '우리는 도시보다 먼저, 함선보다 먼저 경청의 탑을 세웠다.',
+      '말하기 위해서가 아니었다. 듣기 위해서였다.',
+      '만 천 년 동안 우리는 아무것도 듣지 못했고, 그것을 외로움이라 불렀다. 그 뒤 올바로 듣는 법을 배우고 모든 것을 들었으며, 그것을 다른 이름으로 불렀다.',
     ],
-    q: 'The sky is not empty. It is holding its breath.',
+    q: '하늘은 비어 있지 않다. 숨을 죽이고 있을 뿐이다.',
   },
   {
-    id: 'canto2', title: 'The Second Canto', sub: 'RESONATOR II — ATTUNED',
+    id: 'canto2', title: '제2 칸토', sub: '공명기 II · 조율 완료',
     body: [
-      'A signal is a shape pressed into noise. We had assumed the noise was the medium and the shape was the message.',
-      'It is the other way around.',
-      'The stars are the punctuation. We had been reading the gaps.',
+      '신호란 잡음에 눌러 새긴 형체다. 우리는 잡음이 매질이고 형체가 메시지라고 여겼다.',
+      '반대였다.',
+      '별들은 구두점이다. 우리는 빈칸만 읽고 있었다.',
     ],
-    q: 'What speaks does not need a mouth. It needs only somewhere quiet.',
+    q: '말하는 존재에게 입은 필요 없다. 조용한 곳 하나면 된다.',
   },
   {
-    id: 'canto3', title: 'The Third Canto', sub: 'RESONATOR III — ATTUNED',
+    id: 'canto3', title: '제3 칸토', sub: '공명기 III · 조율 완료',
     body: [
-      'The Assembly voted to answer. The vote was not close.',
-      'Nine hundred worlds tuned themselves to a single note and held it for a year, and at the end of that year the note came back changed, and we understood that we had been asked a question.',
-      'The record of the question survives. The record of our answer does not.',
+      '의회는 응답하기로 표결했다. 표차는 크지 않았다.',
+      '구백 개의 세계가 하나의 음으로 조율해 일 년을 그 음으로 버텼다. 그해가 끝나자 음은 달라진 채로 돌아왔고, 우리는 우리가 질문을 받았다는 것을 알았다.',
+      '질문의 기록은 남아 있다. 우리 대답의 기록은 남아 있지 않다.',
     ],
-    q: 'We were so proud to be heard that we forgot to ask who was listening.',
+    q: '우리는 들렸다는 사실이 자랑스러워 누가 듣고 있는지 묻는 것을 잊었다.',
   },
   {
-    id: 'canto4', title: 'The Fourth Canto', sub: 'RESONATOR IV — ATTUNED',
+    id: 'canto4', title: '제4 칸토', sub: '공명기 IV · 조율 완료',
     body: [
-      'There was no war. Let that be recorded plainly, because those who come after will assume there was a war.',
-      'There was a decision, and it was unanimous, and it took four days.',
-      'The lights were left on. The orbits were left tidy. The archives were left open.',
+      '전쟁은 없었다. 뒤에 오는 이들이 전쟁이 있었으리라 단정할 테니 분명히 적어 둔다.',
+      '결정이 있었고, 만장일치였고, 나흘이 걸렸다.',
+      '불은 켜 둔 채였다. 궤도는 정돈된 채였다. 기록보관소는 열린 채였다.',
     ],
-    q: 'A civilisation that leaves the door unlocked did not flee. It walked.',
+    q: '문을 잠그지 않고 떠난 문명은 도망친 것이 아니다. 걸어 나간 것이다.',
   },
   {
-    id: 'canto5', title: 'The Fifth Canto', sub: 'RESONATOR V — ATTUNED',
+    id: 'canto5', title: '제5 칸토', sub: '공명기 V · 조율 완료',
     body: [
-      'Attunement is not travel. Nothing moves. The Resonators do not open a path — they widen an aperture that was always there, the way an eye widens.',
-      'You do not go through. You are simply, afterwards, on the other side of having gone.',
-      'Those who returned could not describe it. Those who could describe it did not return.',
+      '조율은 여행이 아니다. 아무것도 움직이지 않는다. 공명기는 길을 열지 않는다. 늘 있던 구멍을 눈이 커지듯 넓힐 뿐이다.',
+      '그곳을 통과하는 것이 아니다. 그저 지나온 뒤의 반대편에, 그렇게 있게 될 뿐이다.',
+      '돌아온 이들은 그것을 설명하지 못했다. 설명할 수 있었던 이들은 돌아오지 않았다.',
     ],
-    q: 'Distance was a habit of ours. We are trying to break it.',
+    q: '거리는 우리의 습관이었다. 우리는 그것을 끊으려 한다.',
   },
   {
-    id: 'canto6', title: 'The Sixth Canto', sub: 'RESONATOR VI — ATTUNED',
+    id: 'canto6', title: '제6 칸토', sub: '공명기 VI · 조율 완료',
     body: [
-      'Seven towers. Seven notes. We placed them apart so that no single accident, no single madness, no single grief could sound them all.',
-      'And then we sounded them all.',
-      'If you are reading this you have found six. Consider carefully whether you want the seventh. Consider that we left this warning, and that we ignored our own.',
+      '일곱 개의 탑. 일곱 개의 음. 어느 하나의 사고, 어느 하나의 광기, 어느 하나의 슬픔도 일곱을 모두 울리지 못하도록 우리는 탑을 멀리 두었다.',
+      '그리고 우리는 일곱을 모두 울렸다.',
+      '이 글을 읽고 있다면 여섯을 찾은 것이다. 일곱 번째를 원하는지 신중히 생각하라. 우리가 이 경고를 남겼고, 우리 스스로는 그것을 무시했다는 것도 생각하라.',
     ],
-    q: 'Curiosity is the only thing that has ever cost us everything, and the only thing worth the price.',
+    q: '호기심은 우리에게 모든 것을 잃게 한 유일한 것이고, 그 값을 치를 만한 유일한 것이기도 하다.',
   },
   {
-    id: 'canto7', title: 'The Seventh Canto', sub: 'RESONATOR VII — ATTUNED',
+    id: 'canto7', title: '제7 칸토', sub: '공명기 VII · 조율 완료',
     body: [
-      'The Aperture is open.',
-      'We are not gone. We are not dead. We are quiet, which is a thing you will understand in a moment, and never afterwards be able to explain.',
-      'Come in. Or do not. Both are answers, and we have learned to respect the second one.',
-      'The towers will keep sounding either way. Someone should be listening.',
+      '아페르투라가 열렸다.',
+      '우리는 사라지지 않았다. 죽지도 않았다. 우리는 조용하다. 그것은 곧 이해하게 될 것이고, 그 뒤로는 끝내 설명하지 못할 것이다.',
+      '들어오라. 아니면 오지 마라. 둘 다 답이며, 우리는 두 번째 답을 존중하는 법을 배웠다.',
+      '어느 쪽이든 탑은 계속 울릴 것이다. 누군가는 듣고 있어야 한다.',
     ],
-    q: 'This is the long silence. It is not empty. It is full of everyone who came before you, waiting to see what you do.',
+    q: '이것이 긴 침묵이다. 비어 있지 않다. 너보다 먼저 온 모두가 네가 무엇을 하는지 보려고 기다리는 곳이다.',
   },
 ];
 
 export const LOGS = [
   {
-    id: 'log_orion', title: 'Salvage Tug ORION-9', sub: 'RECOVERED FLIGHT LOG',
+    id: 'log_orion', title: '인양 예인선 오리온-9', sub: '복원된 항해 기록',
     body: [
-      'Day 41. Third pass through the debris shell. Still nothing that reads as damage. Every hull here was opened from the inside, carefully, with tools.',
-      'Day 44. Kesh says the stations were depressurised on a schedule. Sector by sector. Like closing up a house.',
-      'Day 51. We found a nursery. Toys stacked. Lights on a timer that is still running after forty thousand years. I want to go home.',
+      '41일차. 잔해 껍질을 세 번째 통과하는 중. 아직 피해로 읽히는 것은 없다. 이곳의 선체는 모두 안쪽에서, 조심스럽게, 도구로 열려 있었다.',
+      '44일차. 케시는 정거장들이 순서대로 감압되었다고 한다. 구역별로. 집을 정리하듯이.',
+      '51일차. 보육실을 찾았다. 장난감이 쌓여 있었다. 사만 년이 지난 지금도 돌아가는 타이머에 불이 켜져 있었다. 집에 가고 싶다.',
     ],
   },
   {
-    id: 'log_veyle', title: 'Survey Vessel VEYLE', sub: 'PARTIAL TRANSCRIPT',
+    id: 'log_veyle', title: '탐사선 베일', sub: '부분 기록',
     body: [
-      '— it is not a language, it is an invitation, and the difference matters —',
-      '— tell the Institute the towers are not artefacts, they are instruments, and they are still in tune —',
-      '— if you are hearing this do not approach the seventh, I am asking you, I am —',
+      '이건 언어가 아니야, 초대야, 그 차이가 중요해',
+      '연구소에 전해, 탑은 유물이 아니라 악기야, 그리고 아직 조율된 상태야',
+      '이걸 듣고 있다면 일곱 번째에 접근하지 마, 부탁이야, 나는',
     ],
   },
   {
-    id: 'log_hollow', title: 'The Hollow Fleet', sub: 'ARCHIVE FRAGMENT',
+    id: 'log_hollow', title: '텅 빈 함대', sub: '기록 파편',
     body: [
-      'Eleven hundred vessels are recorded as entering the Silence in the last two centuries. Ninety-four returned.',
-      'Of those, every crew reported the same detail unprompted: that the stars appeared, briefly, to be arranged.',
-      'No two crews agreed on the arrangement.',
+      '지난 2세기 동안 천백 척의 함선이 침묵으로 들어간 것으로 기록된다. 그중 아흔네 척이 돌아왔다.',
+      '그중 모든 승무원이 묻지도 않았는데 같은 것을 보고했다. 별들이 잠시 정렬된 것처럼 보였다고.',
+      '그 정렬이 어떤 모양이었는지는 두 승무관도 일치하지 않았다.',
     ],
   },
   {
-    id: 'log_seeker', title: 'PALE SEEKER — Commission', sub: 'YOUR ORDERS',
+    id: 'log_seeker', title: '펠 시커 · 임무 위임', sub: '그대의 명령',
     body: [
-      'You are the eleven hundred and first.',
-      'Chart what you can. Scan what you find. Attune what will let you.',
-      'The Institute does not expect you back. The Institute has never expected anyone back. Please prove the Institute wrong, or at least prove it interesting.',
+      '그대는 천백한 번째다.',
+      '할 수 있는 만큼 지도를 그려라. 찾은 것을 스캔하라. 허락하는 것을 조율하라.',
+      '연구소는 그대가 돌아오리라 기대하지 않는다. 연구소는 누구의 귀환도 기대한 적이 없다. 부디 연구소가 틀렸음을 증명하라. 적어도 흥미로운 쪽으로.',
     ],
   },
 ];
 
 export const TYPE_INFO = {
   terran: {
-    label: 'Terrestrial · Class T',
-    text: 'Silicate world with liquid-water hydrosphere and an oxidising atmosphere. Rare, and rarely quiet — where the Choir settled, they settled here.',
+    label: '지구형 · T급',
+    text: '액체 물의 수권과 산화 대기를 지닌 규산염 세계. 드물고, 조용한 일도 드물다. 콰이어가 정착한 곳은 여기였다.',
   },
   ocean: {
-    label: 'Pelagic · Class O',
-    text: 'Global ocean over a rock mantle. Archipelagic land at best. High albedo, violent weather, and a habit of hiding things under three kilometres of water.',
+    label: '대양형 · O급',
+    text: '암석 맨틀 위의 전면 해양. 육지는 기껏해야 군도다. 높은 반사율, 거친 기상, 그리고 3킬로미터 수심 아래에 무언가를 숨기는 습성.',
   },
   desert: {
-    label: 'Arid · Class D',
-    text: 'Hydrosphere lost to escape or subduction. Preserves surface structures better than any other world type, which is why the Institute keeps sending people here.',
+    label: '건조형 · D급',
+    text: '수권이 탈출하거나 섭입으로 사라진 세계. 어떤 행성형보다 표면 구조를 잘 보존한다. 연구소가 계속 사람을 보내는 이유다.',
   },
   barren: {
-    label: 'Barren · Class B',
-    text: 'Airless silicate body. Every impact for four billion years is still legible on the surface. The most honest worlds there are.',
+    label: '불모형 · B급',
+    text: '대기 없는 규산염 천체. 40억 년의 충돌 흔적이 표면에 그대로 읽힌다. 가장 정직한 세계다.',
   },
   ice: {
-    label: 'Glacial · Class I',
-    text: 'Water-ice shell over a probable subsurface ocean. Tidal flexing keeps the lineae fresh. Something is usually moving underneath.',
+    label: '빙결형 · I급',
+    text: '지하 바다로 보이는 곳 위의 물얼음 껍질. 조석 굴곡이 균열을 새로 연다. 아래에서는 대개 무언가가 움직이고 있다.',
   },
   lava: {
-    label: 'Molten · Class L',
-    text: 'Tidally tortured or simply young. Crustal fissures expose the mantle directly. Approach envelopes are advisory rather than survivable.',
+    label: '용융형 · L급',
+    text: '조석으로 얻어맞았거나 그저 젊은 세계. 지각 균열이 맨틀을 그대로 드러낸다. 접근 한계는 권고가 아니라 생존 한계다.',
   },
   toxic: {
-    label: 'Venusian · Class V',
-    text: 'Runaway greenhouse under an optically thick aerosol deck. Surface pressure sufficient to crush most survey hulls in under a minute.',
+    label: '금성형 · V급',
+    text: '광학적으로 두꺼운 에어로졸 층 아래의 폭주 온실. 대부분의 탐사선 선체를 1분 안에 찌그러뜨릴 만큼의 표면 기압.',
   },
   iron: {
-    label: 'Ferrous · Class F',
-    text: 'Stripped planetary core, mantle lost to a collision that is no longer in the record. Densities that make orbital mechanics interesting.',
+    label: '철질 · F급',
+    text: '맨틀이 충돌로 사라진, 벗겨진 행성 핵. 그 충돌은 기록에 남아 있지 않다. 궤도 역학이 흥미로워지는 밀도.',
   },
   gas: {
-    label: 'Gas Giant · Class G',
-    text: 'Hydrogen–helium envelope with no meaningful surface. Zonal banding driven by internal heat. The Choir used them as anchors, never as homes.',
+    label: '가스 거대형 · G급',
+    text: '의미 있는 표면이 없는 수소·헬륨 외피. 내부 열이 만드는 띠무늬. 콰이어는 이들을 정박점으로 썼을 뿐, 집으로 삼지 않았다.',
   },
 };
 
 export const STAR_INFO = {
-  M: 'Red dwarf. Parsimonious, patient, and likely to outlive every other object in this catalogue by a factor of a thousand.',
-  K: 'Orange dwarf. The quiet optimum — stable output, long main sequence, generous habitable zone.',
-  G: 'Yellow main-sequence star. Unremarkable in every respect, which is precisely why life keeps turning up around them.',
-  F: 'Yellow-white dwarf. Hot, bright, short-tempered; its habitable zone drifts outward faster than biospheres can follow.',
-  A: 'White main-sequence star. Strong ultraviolet flux. Beautiful, sterilising.',
-  B: 'Blue giant. Enormous, profligate, and already dying. Expect a shell of ionised gas and no old worlds.',
-  WD: 'White dwarf. A stellar core with the star stripped off it. Earth-sized, sun-massed, cooling toward permanent dark.',
-  PSR: 'Neutron star. Twenty kilometres across and heavier than the sun. The beam is not aimed at you. Probably.',
-  C: 'Carbon giant. Soot-veiled and deep red; its own dust makes it hard to see and harder to love.',
+  M: '적색 왜성. 아끼고, 참고, 이 목록의 다른 무엇보다 천 배 오래 살아남을 가능성이 크다.',
+  K: '주황색 왜성. 조용한 최적해. 안정된 출력, 긴 주계열, 넉넉한 거주 가능 영역.',
+  G: '황색 주계열성. 모든 면에서 평범하고, 그래서 생명이 자꾸 주위에 나타난다.',
+  F: '황백색 왜성. 뜨겁고 밝고 성질이 급하다. 거주 가능 영역이 생물권이 따라가기보다 빠르게 바깥으로 밀린다.',
+  A: '백색 주계열성. 강한 자외선. 아름답고, 살균적이다.',
+  B: '청색 거성. 거대하고 낭비적이며 이미 죽어 가고 있다. 이온화 가스 껍질과, 늙은 세계의 부재를 기대하라.',
+  WD: '백색 왜성. 별을 벗겨낸 항성 핵. 지구 크기, 태양 질량, 영원한 어둠을 향해 식어 가는 중.',
+  PSR: '중성자별. 지름 20킬로미터에 태양보다 무겁다. 빔은 그대를 향하지 않았다. 아마도.',
+  C: '탄소 거성. 그을음에 가려 짙은 붉은색. 스스로 뿜은 먼지가 보기도 어렵게, 사랑하기는 더 어렵게 만든다.',
 };
 
 export const ANOMALY_INFO = {
   resonator: {
-    label: 'RESONATOR',
-    text: 'A Choir instrument. Non-reflective across every band we can generate. It is not inert — it is waiting, and it can tell the difference between a rock and a visitor.',
+    label: '공명기',
+    text: '콰이어의 악기. 우리가 만들 수 있는 모든 대역에서 반사되지 않는다. 불활성이 아니다. 기다리고 있으며, 돌과 방문자를 구별한다.',
   },
   derelict: {
-    label: 'DERELICT STATION',
-    text: 'Choir orbital infrastructure. Undamaged, unpowered in the conventional sense, and still holding station to within a metre after forty millennia.',
+    label: '버려진 정거장',
+    text: '콰이어의 궤도 기반 시설. 손상되지 않았고, 통상적 의미로는 전력이 없으며, 사만 년이 지나도 1미터 이내로 위치를 유지한다.',
   },
   wreck: {
-    label: 'WRECKAGE',
-    text: 'Not Choir. Hull alloys and fabrication signatures consistent with the last two centuries of human expeditions into the Silence.',
+    label: '잔해',
+    text: '콰이어의 것이 아니다. 선체 합금과 제작 흔적이 지난 2세기 인류의 침묵 원정과 일치한다.',
   },
   beacon: {
-    label: 'SIGNAL BEACON',
-    text: 'A relay. Broadcasts a bearing and nothing else. Every beacon points at something, and no beacon explains why.',
+    label: '신호 비콘',
+    text: '중계기. 방위만 송신하고 그 밖에는 아무것도 보내지 않는다. 모든 비콘은 무언가를 가리키고, 어떤 비콘도 그 이유를 말하지 않는다.',
   },
 };
 
 export const INTRO_LINES = [
-  { who: 'INSTITUTE RELAY', text: 'Fold complete. You are inside the Silence, Seeker.' },
-  { who: 'INSTITUTE RELAY', text: 'Forty thousand years ago nine hundred worlds went quiet in four days. Find out why.' },
-  { who: 'PALE SEEKER', text: 'Scanner online. Seven Resonators are out there. Bring back what they say.' },
+  { who: '연구소 중계', text: '폴드 완료. 침묵 안에 들어왔습니다, 시커.' },
+  { who: '연구소 중계', text: '사만 년 전, 구백 개의 세계가 나흘 만에 조용해졌습니다. 이유를 찾으십시오.' },
+  { who: '펠 시커', text: '스캐너 정상. 공명기 일곱 기가 밖에 있습니다. 그들이 하는 말을 가져오십시오.' },
 ];

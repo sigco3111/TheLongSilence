@@ -1364,7 +1364,7 @@ export class Fleet {
       const radius = host.radius * (2.2 + rnd());
       add('mote', 'orbit', {
         center: host.absPos, radius, rate: 3.0 / radius, inc: 0.6, phase: rnd(),
-      }, { faction: 'choir', name: 'UNRESOLVED CONTACT' });
+      }, { faction: 'choir', name: '미확인 접촉체' });
     }
   }
 
@@ -1434,16 +1434,16 @@ export class Fleet {
 
 /* --------------------------------------------------------------- flavour */
 
-const HULL_NAMES = ['Ashgrain', 'Tallow', 'Nine Reeds', 'Cold Harvest', 'Miserere',
-  'Long Patience', 'Verity', 'Kettle', 'Sallow', 'Bright Fault', 'Undersong',
-  'Thousandth Name', 'Ochre', 'Fen', 'Provident', 'Salt Angel', 'Bellwether'];
+const HULL_NAMES = ['Ashgrain', 'Tallow', '아홉 갈대', '차가운 수확', 'Miserere',
+  '긴 인내', 'Verity', 'Kettle', 'Sallow', '밝은 단층', 'Undersong',
+  '천 번째 이름', 'Ochre', 'Fen', 'Provident', '소금 천사', 'Bellwether'];
 
 const CRAFT_NAMES = {
-  freighter: (r) => `${pick(r, HULL_NAMES)} · bulk`,
-  courier: (r) => `${pick(r, HULL_NAMES)} · courier`,
-  tug: (r) => `Yard tender ${1 + Math.floor(r() * 40)}`,
-  patrol: (r) => `INSTITUTE ${['ARGUS', 'VIGIL', 'KEEPER', 'WARDEN'][Math.floor(r() * 4)]}-${1 + Math.floor(r() * 9)}`,
-  drone: (r) => `Survey drone ${String.fromCharCode(65 + Math.floor(r() * 26))}${1 + Math.floor(r() * 9)}`,
-  mote: () => 'UNRESOLVED CONTACT',
+  freighter: (r) => `${pick(r, HULL_NAMES)} · 화물선`,
+  courier: (r) => `${pick(r, HULL_NAMES)} · 파발선`,
+  tug: (r) => `정비선 ${1 + Math.floor(r() * 40)}`,
+  patrol: (r) => `연구소 ${['아르구스', '비질', '키퍼', '워든'][Math.floor(r() * 4)]}-${1 + Math.floor(r() * 9)}`,
+  drone: (r) => `조사 드론 ${String.fromCharCode(65 + Math.floor(r() * 26))}${1 + Math.floor(r() * 9)}`,
+  mote: () => '미확인 접촉체',
 };
 function pick(r, arr) { return arr[Math.floor(r() * arr.length)]; }

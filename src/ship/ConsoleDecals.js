@@ -38,7 +38,7 @@ const CHAR = '#2a2b2d';
 const CHAR_INK = '#232325';
 const OXIDE = '#8a4a22';
 
-const FONT = '"Futura", "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif';
+const FONT = '"Pretendard", "Futura", "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif';
 const HAND = '"Marker Felt", "Chalkboard SE", "Bradley Hand", cursive';
 
 /* ------------------------------------------------------------- the atlas */
@@ -265,7 +265,7 @@ function detents(A, name, wm, hm, { px = 5000 } = {}) {
   A.draw(name, w, h, (c) => {
     c.fillStyle = BONE_INK;
     c.fillRect(w - 4, 0, 2, h);
-    const labels = [['BST', 0.12], ['CRZ', 0.50], ['IDLE', 0.88]];
+    const labels = [['부스트', 0.12], ['순항', 0.50], ['공회전', 0.88]];
     for (const [t, f] of labels) {
       c.fillRect(w - 16, h * f - 1, 12, 2);
       type(c, t, w * 0.40, h * f, h * 0.075, BONE_INK, { weight: 800, track: 1 });
@@ -431,56 +431,56 @@ export function buildConsoleDecals() {
   };
 
   /* ===================================================== port console wing */
-  plate(A, 'port_pad', 'PORT CONSOLE   ·   BUS A', 0.118, 0.011, { bg: 'char', track: 2, screw: false });
+  plate(A, 'port_pad', '좌현 콘솔   ·   버스 A', 0.118, 0.011, { bg: 'char', track: 2, screw: false });
   put('port_pad', PORT.at(-0.23, 0.217, FACE + 0.0048), PORT.n, PORT.v, 0.118, 0.011);
-  plate(A, 'port_ties', 'ELECTRICAL   ·   BUS TIES', 0.19, 0.009, { bg: 'char', track: 2 });
+  plate(A, 'port_ties', '전기   ·   버스 연결', 0.19, 0.009, { bg: 'char', track: 2 });
   put('port_ties', PORT.at(-0.055, -0.2085, FACE), PORT.n, PORT.v, 0.19, 0.009);
-  ['GEN 1', 'GEN 2', 'BATT', 'EXT'].forEach((t, i) => {
+  ['발전 1', '발전 2', '배터리', '외부'].forEach((t, i) => {
     plate(A, 'port_sw' + i, t, 0.040, 0.009, { bg: 'bone', track: 1, screw: false });
     put('port_sw' + i, PORT.at(-0.127 + i * 0.048, -0.343, FACE), PORT.n, PORT.v, 0.040, 0.009);
   });
-  stencil(A, 'port_id', 'IS · 1101   PORT', 0.15, 0.012, { ink: 'bone', wear: 0.9 });
+  stencil(A, 'port_id', 'IS · 1101   좌현', 0.15, 0.012, { ink: 'bone', wear: 0.9 });
   put('port_id', PORT.at(-0.335, 0.02, FACE), PORT.n, PORT.u.clone().negate(), 0.15, 0.012);
-  tape(A, 'port_tape', 'insp 22·09  ok', 0.062, 0.014);
+  tape(A, 'port_tape', '점검 22·09  정상', 0.062, 0.014);
   put('port_tape', PORT.at(-0.30, -0.255, FACE), PORT.n, PORT.v, 0.062, 0.014);
 
   /* ================================================ starboard console wing */
-  plate(A, 'stbd_pad', 'STBD CONSOLE   ·   BUS B', 0.118, 0.011, { bg: 'char', track: 2, screw: false });
+  plate(A, 'stbd_pad', '우현 콘솔   ·   버스 B', 0.118, 0.011, { bg: 'char', track: 2, screw: false });
   put('stbd_pad', STBD.at(0.23, 0.217, FACE + 0.0048), STBD.n, STBD.v, 0.118, 0.011);
-  plate(A, 'stbd_fold', 'FOLD DRIVE   ARM', 0.052, 0.009, { bg: 'bone', track: 1, screw: false });
+  plate(A, 'stbd_fold', '폴드 드라이브   무장', 0.052, 0.009, { bg: 'bone', track: 1, screw: false });
   put('stbd_fold', STBD.at(0.148, -0.337, FACE), STBD.n, STBD.v, 0.052, 0.009);
   hazard(A, 'stbd_haz', 0.054, 0.046, 0.032, 0.026);
   put('stbd_haz', STBD.at(0.148, -0.288, FACE), STBD.n, STBD.v, 0.054, 0.046);
-  plate(A, 'stbd_gauge', 'CABIN   kPa', 0.062, 0.009, { bg: 'char', track: 1, screw: false });
+  plate(A, 'stbd_gauge', '객실   kPa', 0.062, 0.009, { bg: 'char', track: 1, screw: false });
   put('stbd_gauge', STBD.at(0.262, -0.348, FACE), STBD.n, STBD.v, 0.062, 0.009);
-  plate(A, 'stbd_keys', 'DATA ENTRY   ·   NAV', 0.16, 0.009, { bg: 'char', track: 2 });
+  plate(A, 'stbd_keys', '데이터 입력   ·   항법', 0.16, 0.009, { bg: 'char', track: 2 });
   put('stbd_keys', STBD.at(-0.138, -0.2085, FACE), STBD.n, STBD.v, 0.16, 0.009);
-  const KEYS = [['7', '8', '9', '0'], ['4', 'ENT', '6', 'CLR'], ['1', '2', '3', 'FN']];
+  const KEYS = [['7', '8', '9', '0'], ['4', '확인', '6', '지움'], ['1', '2', '3', 'FN']];
   KEYS.forEach((row, ri) => row.forEach((k, c) => {
     const r = 2 - ri;
     const acc = (r * 4 + c) === 5;
     stencil(A, `key${r}${c}`, k, 0.024, 0.016, { ink: acc ? 'bone' : 'char', bridges: false, wear: 0.15, weight: 700 });
     put(`key${r}${c}`, STBD.at(-0.222 + c * 0.056, -0.324 + r * 0.050, 0.040), STBD.n, STBD.v, 0.024, 0.016);
   }));
-  stencil(A, 'stbd_id', 'IS · 1101   STBD', 0.15, 0.012, { ink: 'bone', wear: 0.7 });
+  stencil(A, 'stbd_id', 'IS · 1101   우현', 0.15, 0.012, { ink: 'bone', wear: 0.7 });
   put('stbd_id', STBD.at(0.335, 0.02, FACE), STBD.n, STBD.u, 0.15, 0.012);
 
   /* ============================================ the glareshield's aft band
      Fourteen millimetres of near-vertical casting between the fascia's top
      edge and the crown roll. Positions and normals are measured hits. */
-  plate(A, 'coam_a', 'DEMIST  ·  PORT', 0.072, 0.009, { bg: 'char', track: 2, screw: false });
+  plate(A, 'coam_a', '김서림  ·  좌현', 0.072, 0.009, { bg: 'char', track: 2, screw: false });
   put('coam_a', V(-0.7331, 1.0535, -6.4023), V(0.205, 0.07, 0.976), V(0, 1, 0), 0.072, 0.009);
-  plate(A, 'coam_b', 'GLARESHIELD  ·  NO STOWAGE', 0.094, 0.010, { bg: 'char', track: 2, screw: false });
+  plate(A, 'coam_b', '차광판  ·  수납 금지', 0.094, 0.010, { bg: 'char', track: 2, screw: false });
   put('coam_b', V(-0.465, 1.0585, -6.4481), V(0.131, 0, 0.991), V(0, 1, 0), 0.094, 0.010);
-  plate(A, 'coam_c', 'VENT  ·  SEL', 0.070, 0.010, { bg: 'char', track: 2, screw: false });
+  plate(A, 'coam_c', '환기  ·  선택', 0.070, 0.010, { bg: 'char', track: 2, screw: false });
   put('coam_c', V(0.5397, 1.0598, -6.4375), V(-0.15, 0.015, 0.988), V(0, 1, 0), 0.070, 0.010);
-  plate(A, 'coam_d', 'DEMIST  ·  STBD', 0.072, 0.009, { bg: 'char', track: 2, screw: false });
+  plate(A, 'coam_d', '김서림  ·  우현', 0.072, 0.009, { bg: 'char', track: 2, screw: false });
   put('coam_d', V(0.7579, 1.0515, -6.3969), V(-0.219, 0.077, 0.973), V(0, 1, 0), 0.072, 0.009);
 
   /* ==================================================== the pedestal plate */
-  plate(A, 'ped_a', 'TACTICAL PLOT', 0.066, 0.014, { bg: 'bone', sub: 'RANGE SEL · MFD 1', track: 2 });
+  plate(A, 'ped_a', '전술 도판', 0.066, 0.014, { bg: 'bone', sub: '거리 선택 · MFD 1', track: 2 });
   put('ped_a', V(-0.235, 0.786, -5.955), V(0, 1, 0), V(0, 0, -1), 0.066, 0.014);
-  plate(A, 'ped_b', 'PROJECTOR  P4', 0.066, 0.014, { bg: 'char', sub: 'LENS CLEAN 200 h', track: 2 });
+  plate(A, 'ped_b', '영사기  P4', 0.066, 0.014, { bg: 'char', sub: '렌즈 청소 200 h', track: 2 });
   put('ped_b', V(0.235, 0.786, -5.955), V(0, 1, 0), V(0, 0, -1), 0.066, 0.014);
   /* bearing scale round the well, forward quadrants only: aft of the beam the
      plate rises into the well surround, and the flange covers r < 0.222. The
@@ -492,15 +492,15 @@ export function buildConsoleDecals() {
   put('arc_p', V(-0.215, 0.786, -5.87), V(0, 1, 0), V(0, 0, -1), 0.09, 0.28);
 
   /* ====================================================== the lower tray */
-  plate(A, 'low_hdr', 'FLIGHT CONTROL UNIT   ·   P3', 0.17, 0.011, { bg: 'char', track: 2 });
+  plate(A, 'low_hdr', '비행 제어 장치   ·   P3', 0.17, 0.011, { bg: 'char', track: 2 });
   put('low_hdr', LOWER.at(-0.19, 0.055, 0), LOWER.n, LOWER.v, 0.17, 0.011);
-  stencil(A, 'low_fold', 'FOLD  ·  SAFE', 0.068, 0.009, { ink: 'bone', bridges: false, wear: 0.3 });
+  stencil(A, 'low_fold', '폴드  ·  안전', 0.068, 0.009, { ink: 'bone', bridges: false, wear: 0.3 });
   put('low_fold', LOWER.at(0.023, -0.0697, 0.0058), LOWER.n, LOWER.v, 0.068, 0.009);
   hazard(A, 'low_haz', 0.088, 0.060, 0.072, 0.046);
   put('low_haz', LOWER.at(-0.065, -0.048, 0), LOWER.n, LOWER.v, 0.088, 0.060);
 
   /* ================================================ the control heads */
-  plate(A, 'stick', 'SIDESTICK', 0.064, 0.013, { bg: 'char', sub: 'TRIM CTR  ·  FORCE 12 N', track: 2 });
+  plate(A, 'stick', '사이드스틱', 0.064, 0.013, { bg: 'char', sub: '트림  ·  힘 12 N', track: 2 });
   put('stick', V(0.356, 0.8556, -5.826), V(0, 1, 0), V(0, 0, -1), 0.064, 0.013);
   detents(A, 'thr', 0.024, 0.10);
   put('thr', V(-0.418, 0.9115, -5.80), V(-0.205, 0.979, 0), V(0, 0, -1), 0.024, 0.10);

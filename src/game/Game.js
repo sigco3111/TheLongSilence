@@ -222,7 +222,7 @@ export class Game {
 
   async boot() {
     const P = this.onProgress;
-    P(0.05, 'seeding the expanse');
+    P(0.05, '광역 시드 생성 중');
     this.galaxySeed = 20260725;
     this.galaxy = generateGalaxy(this.galaxySeed, 14);
 
@@ -233,14 +233,14 @@ export class Game {
     this.resonatorSystems = new Set([0, ...ids.filter((i) => i !== 0).slice(0, RESONATOR_COUNT - 1)]);
 
     await frame();
-    P(0.18, 'painting the deep field');
+    P(0.18, '심원 필드 그리는 중');
     this.skyRes = this.quality === 'low' ? 256 : this.quality === 'medium' ? 512 : 1024;
     this.nebula = bakeNebulaCube(this.renderer, this.skyRes, 7.31, this.galaxy[0].nebula);
     this.scene.background = this.nebula.texture;
     this.scene.backgroundIntensity = 1.0;
 
     await frame();
-    P(0.34, 'resolving the environment');
+    P(0.34, '환경 계산 중');
     this.pmrem = new THREE.PMREMGenerator(this.renderer);
     this.pmrem.compileCubemapShader();
     this.envRT = this.pmrem.fromCubemap(this.nebula.texture);
@@ -248,12 +248,12 @@ export class Game {
     this.scene.environmentIntensity = 0.9;
 
     await frame();
-    P(0.46, 'hanging the stars');
+    P(0.46, '항성 배치 중');
     this.starField = makeStarField(this.quality === 'low' ? 5000 : 14000, 3.7);
     this.scene.add(this.starField);
 
     await frame();
-    P(0.58, 'assembling PALE SEEKER');
+    P(0.58, '펠 시커 조립 중');
     this.ship = new Ship();
     this.scene.add(this.ship.object);
 
@@ -421,7 +421,7 @@ export class Game {
     this.scene.add(this.bounceLight.target);
 
     await frame();
-    P(0.70, 'charting the first system');
+    P(0.70, '첫 항성계 도색 중');
     this.hud = new HUD(this);
     this.codex = new Codex(this);
     // Cartography is an object in the room now, not a window over it. The
@@ -435,7 +435,7 @@ export class Game {
 
     await this.loadSystem(0, true);
 
-    P(0.92, 'warming shaders');
+    P(0.92, '셰이더 예열 중');
     await frame();
     this.renderer.compile(this.scene, this.camera);
     await frame();
@@ -1169,7 +1169,7 @@ export class Game {
       if (this.transition !== T) return;
       this._finishGround();
     } catch (e) {
-      console.error('landing preparation failed', e);
+      console.error('착륙 준비 실패', e);
       this.transition = null;
       this.director.stop();
     }
@@ -1416,7 +1416,7 @@ export class Game {
       ? this.surface.heightAt(x, z, 1.0) : 0);
     p.groundY = p.groundHeight(p.pos.x, p.pos.z);
     this.interiorRig.visible = false;
-    this.hud.log('EVA · SUIT SEALED', 'ok');
+    this.hud.log('선외 활동 · 슈트 밀폐', 'ok');
     this.audio.ping('ui');
   }
 
@@ -1448,7 +1448,7 @@ export class Game {
     if (!this.landed || !this.landed.onFoot) return;
     const R = this.ship.length * 1000;
     if (Math.hypot(this.player.pos.x, this.player.pos.z) > R * 1.15) {
-      this.hud.log('TOO FAR FROM THE SHIP', 'hi');
+      this.hud.log('함선에서 너무 멉니다', 'hi');
       this.audio.ping('deny');
       return;
     }
@@ -1495,7 +1495,7 @@ export class Game {
     this.transition = { kind: 'ascent', body: b, site: up, t: 0, flared: false, hideHull: false };
     this.ship.deployGear(false);
     this.ship.throttle = 0.6;
-    this.hud.log('LIFTOFF', 'ok');
+    this.hud.log('이륙', 'ok');
     this.audio.ping('boot');
 
     const seq = SEQUENCES.ascent(this, b);
@@ -1529,7 +1529,7 @@ export class Game {
       if (this.transition !== T) return;
       this._finishSpace();
     } catch (e) {
-      console.error('departure preparation failed', e);
+      console.error('출발 준비 실패', e);
       this.transition = null;
       this.director.stop();
     }
@@ -2393,8 +2393,8 @@ export class Game {
       radarRange: THREE.MathUtils.clamp(nearInfo.surfaceDist * 4.5, 60, 4.0e6),
       navActive: this.mode !== 'exterior',
       warn: this.proximityWarn
-        || (ship.hull < 0.4 ? 'HULL INTEGRITY' : null)
-        || (ship.heat > 0.9 ? 'CORE OVERHEAT' : null),
+        || (ship.hull < 0.4 ? '선체 무결성' : null)
+        || (ship.heat > 0.9 ? '코어 과열' : null),
     });
 
     this.updateChamber(dt);
@@ -2722,16 +2722,16 @@ export class Game {
     if (this.landed) {
       // On the ground the two views are the crane and the pilot's own eyes;
       // stepping out and climbing back in is E, and this must not fight it.
-      this.hud.log(this.landed.onFoot ? 'E · BOARD' : 'E · STEP OUT');
+      this.hud.log(this.landed.onFoot ? 'E · 탑승' : 'E · 내리기');
       return;
     }
     if (this.mode === 'exterior') {
       this.mode = this.player.mode === 'seated' || this.player.mode === 'moving'
         ? 'pilot' : 'walk';
-      this.hud.log('VIEW · INTERNAL');
+      this.hud.log('시점 · 내부');
     } else {
       this.mode = 'exterior';
-      this.hud.log('VIEW · EXTERNAL');
+      this.hud.log('시점 · 외부');
     }
     this.audio.ping('ui');
   }
@@ -2742,7 +2742,7 @@ export class Game {
     if (this.mode === 'pilot') {
       this.player.stand();
       this.audio.ping('switch');
-      this.hud.log('HELM RELEASED');
+      this.hud.log('조타 해제');
       return;
     }
     const st = this.player.station;
@@ -2755,16 +2755,16 @@ export class Game {
         // panels wake in sequence, centre first — a deliberate power-on
         Object.values(this.cockpit.screens).forEach((sc, i) => sc.boot(0.12 + i * 0.09));
         setTimeout(() => this.audio.ping('boot'), 220);
-        this.hud.log('HELM ENGAGED', 'ok');
+        this.hud.log('조타 연결', 'ok');
         break;
       case 'nav': this.starmap.show(); break;
       case 'archive': this.codex.show(); break;
       case 'resonance':
         this.chamberVisits++;
         if (this.cantos.length) { this.codex.show('canto:' + this.cantos[this.cantos.length - 1]); }
-        else this.hud.narrate('Seven sockets. All of them empty, all of them warm.', 'PALE SEEKER');
+        else this.hud.narrate('일곱 개의 소켓. 모두 비어 있고, 모두 따뜻하다.', '펠 시커');
         break;
-      case 'port': this.hud.narrate(this.portLine(), 'OBSERVATION'); break;
+      case 'port': this.hud.narrate(this.portLine(), '관측'); break;
       default: break;
     }
   }
@@ -2773,7 +2773,7 @@ export class Game {
     const t = this.bodies.slice().sort((a, b) =>
       a.absPos.distanceTo(this.ship.absPos) - b.absPos.distanceTo(this.ship.absPos))[0];
     return t ? `${t.name} fills the port. ${t.scanned ? 'Catalogued.' : 'Unsurveyed.'}`
-      : 'Only the deep field, and the long silence in it.';
+      : '심원 필드, 그리고 그 안의 긴 침묵뿐이다.';
   }
 
   /* -------------------------------------------------------- autopilot */
@@ -2781,7 +2781,7 @@ export class Game {
   toggleAutopilot() {
     if (this.autopilot) { this.cancelAutopilot(); return; }
     const t = this.target;
-    if (!t) { this.hud.log('NO TARGET SELECTED', 'hi'); return; }
+    if (!t) { this.hud.log('목표 없음', 'hi'); return; }
     this.autopilot = { body: t, phase: 'align' };
     this.hud.log(`AUTOPILOT · ${t.name}`, 'ok');
     this.audio.ping('ui');
@@ -2790,7 +2790,7 @@ export class Game {
   cancelAutopilot(quiet) {
     if (!this.autopilot) return;
     this.autopilot = null;
-    if (!quiet) this.hud.log('AUTOPILOT DISENGAGED');
+    if (!quiet) this.hud.log('자동 항법 해제');
   }
 
   /** Approach distance that frames a body nicely rather than crashing into it. */
@@ -2869,7 +2869,7 @@ export class Game {
       _v.multiplyScalar(1 / Math.max(d, 1e-6));
 
       const t = THREE.MathUtils.clamp((soft - d) / (soft - floor), 0, 1);
-      this.proximityWarn = isStar ? 'STELLAR PROXIMITY' : 'TERRAIN PROXIMITY';
+      this.proximityWarn = isStar ? '항성 근접' : '지형 근접';
 
       // cancel automation and cut the drive as the envelope closes
       if (t > 0.25) { this.cancelAutopilot(true); if (ship.foldMode) this.toggleFold(false); }
@@ -2975,7 +2975,7 @@ export class Game {
         this.state.resonance = this.cantos.length;
         const seq = SEQUENCES.attune(this, b);
         this.director.play('attune:' + b.id, seq.shots, { title: seq.title, sub: seq.sub });
-        this.hud.narrate(CANTOS[idx].q, 'RESONATOR');
+        this.hud.narrate(CANTOS[idx].q, '공명기');
         this.hud.log(`ATTUNED · ${CANTOS[idx].title}`, 'hi');
         this.audio.ping('resonate');
         this.ship.maxSpeed *= 1.09;
@@ -2993,8 +2993,8 @@ export class Game {
   }
 
   onAperture() {
-    this.hud.narrate('The Aperture is open. It has always been open.', 'THE CHOIR');
-    this.hud.log('APERTURE RESONANCE ACHIEVED', 'hi');
+    this.hud.narrate('아페르투라는 열려 있다. 늘 열려 있었다.', '콰이어');
+    this.hud.log('아페르투라 공명 달성', 'hi');
   }
 
   /* ------------------------------------------------------------ fold drive */
@@ -3023,7 +3023,7 @@ export class Game {
         this.audio.ping('deny');
         return;
       }
-      if (ship.foldCharge < 0.12) { this.hud.log('FOLD CHARGE INSUFFICIENT', 'hi'); return; }
+      if (ship.foldCharge < 0.12) { this.hud.log('폴드 충전 부족', 'hi'); return; }
       ship.foldMode = true;
       ship.throttle = 1;
       this.hud.setFold(true);
@@ -3255,7 +3255,7 @@ export class Game {
       el: THREE.MathUtils.degToRad(o.el ?? 16),
       fov: o.fov ?? 42,
     };
-    return this.inspectMode.ref ? this.inspectMode.ref.name : 'PALE SEEKER';
+    return this.inspectMode.ref ? this.inspectMode.ref.name : '펠 시커';
   }
 
   /** Verification aid: toggle individual render layers on/off. */

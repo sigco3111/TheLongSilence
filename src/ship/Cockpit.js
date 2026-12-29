@@ -149,7 +149,7 @@ export class Cockpit {
     this._navPool = [];
     this._v = new THREE.Vector3();
     for (const s of Object.values(this.screens)) {
-      s.draw((gfx) => { gfx.text('INITIALISING', 20, 40, { size: 16 }); });
+      s.draw((gfx) => { gfx.text('초기화 중', 20, 40, { size: 16 }); });
     }
   }
 
@@ -538,11 +538,11 @@ function nextAction(game) {
   if (game.scanProgress > 0.001) {
     return { line: `SCANNING   ${Math.round(game.scanProgress * 100)}%`, hot: true };
   }
-  if (!t) return { line: 'AIM AT A WORLD', hot: false };
-  if (t.scanned) return { line: 'CATALOGUED  —  PICK A NEW TARGET', hot: false };
-  if (game.scanTarget === t) return { line: 'HOLD   F   TO SCAN', hot: true };
-  if (game.autopilot) return { line: 'AUTOPILOT  —  CLOSING', hot: false };
-  return { line: 'OUT OF RANGE  —  G  TO APPROACH', hot: false };
+  if (!t) return { line: '천체를 조준하십시오', hot: false };
+  if (t.scanned) return { line: '등록 완료 · 새 목표를 고르십시오', hot: false };
+  if (game.scanTarget === t) return { line: 'F를 눌러 스캔', hot: true };
+  if (game.autopilot) return { line: '자동 항법 · 접근 중', hot: false };
+  return { line: '범위 밖 · G로 접근', hot: false };
 }
 
 /**
@@ -557,12 +557,12 @@ function drawDirective(g, game, ctx) {
   const { w, h } = g;
   const d = game.directive;
   const warn = ctx.warn;
-  const label = warn ? 'CAUTION' : 'DIRECTIVE';
+  const label = warn ? '주의' : '지시';
   const col = warn ? '#ff8a5e' : AM;
   // the lit edge, which is what a real annunciator has instead of a border
   g.fill(8, 8, 6, h - 16, col);
   g.text(label, 28, h * 0.66, { size: 17, color: col, track: 3.6 });
-  const body = warn ? warn : d ? String(d.short).toUpperCase() : 'STAND BY';
+  const body = warn ? warn : d ? String(d.short).toUpperCase() : '대기';
   g.text(body, 208, h * 0.68, { size: 30, color: warn ? '#ffe4d4' : HI, track: 1.6 });
   if (!warn && d && d.total > 1) {
     g.text(`${d.done}/${d.total}`, w - 26, h * 0.68, { size: 26, color: AM, align: 'right' });
@@ -572,7 +572,7 @@ function drawDirective(g, game, ctx) {
     g.fill(208, h - 11, bw * p, 3, AM);
     g.fill(208 + bw * p, h - 11, bw * (1 - p), 3, 'rgba(255,196,138,0.18)');
   } else if (!warn) {
-    g.text('INSTITUTE RELAY', w - 26, h * 0.68, { size: 17, color: DIM, align: 'right', track: 2.6 });
+    g.text('연구소 중계', w - 26, h * 0.68, { size: 17, color: DIM, align: 'right', track: 2.6 });
   }
 }
 
@@ -641,7 +641,7 @@ function drawMain(g, game, ctx) {
   g.fill(4, 4, 2, 15, AM);
   const dir = game.directive;
   g.text('DIR', 16, 15, { size: 7, color: AM, track: 1.6 });
-  g.text(dir ? String(dir.short).toUpperCase() : 'STAND BY', 41, 15,
+  g.text(dir ? String(dir.short).toUpperCase() : '대기', 41, 15,
     { size: 8.5, color: VAL, track: 0.9 });
   if (dir && dir.total > 1) {
     g.text(`${dir.done}/${dir.total}`, 236, 15, { size: 8, color: AM, align: 'right' });
@@ -659,12 +659,12 @@ function drawMain(g, game, ctx) {
   const AY = 23, AH = 126;
 
   // ---- TARGET: what the instruction refers to
-  const tg = g.group(4, AY, 218, AH, 'TARGET  ·  DESIGNATION', { accent: CY });
+  const tg = g.group(4, AY, 218, AH, '목표 · 지정', { accent: CY });
   if (t) {
     const d = Math.max(0, t.absPos.distanceTo(ship.absPos) - (t.radius || 0));
-    const kind = t.kind === 'anomaly' ? (t.anomalyType || 'ANOMALY').toUpperCase()
+    const kind = t.kind === 'anomaly' ? (t.anomalyType || '이상 현상').toUpperCase()
       : t.kind === 'star' ? `${t.spec.cls}-CLASS STAR`
-        : (t.spec?.type || 'WORLD').toUpperCase();
+        : (t.spec?.type || '세계').toUpperCase();
     g.text(t.name.toUpperCase(), tg.x + 2, tg.y + 11, { size: 11, color: '#eef9ff', track: 0.6 });
     g.text(`${kind}${t.scanned ? '  ·  CAT' : ''}`, tg.x + 2, tg.y + 21,
       { size: 6.5, color: t.scanned ? '#8affc1' : DIM, track: 1.4 });
@@ -679,13 +679,13 @@ function drawMain(g, game, ctx) {
     const clo = -rel.normalize().dot(ship.vel);
 
     const CW = 69;
-    kv('RANGE', fmtDist(d), tg.x + 2, tg.y + 34, AM);
-    kv('BEARING', `${brg >= 0 ? '+' : ''}${brg.toFixed(0)}°`, tg.x + 2 + CW, tg.y + 34);
-    kv('ELEV', `${elv >= 0 ? '+' : ''}${elv.toFixed(0)}°`, tg.x + 2 + CW * 2, tg.y + 34);
-    kv('CLOSURE', `${clo.toFixed(1)} km/s`, tg.x + 2, tg.y + 58,
+    kv('거리', fmtDist(d), tg.x + 2, tg.y + 34, AM);
+    kv('방위', `${brg >= 0 ? '+' : ''}${brg.toFixed(0)}°`, tg.x + 2 + CW, tg.y + 34);
+    kv('고도', `${elv >= 0 ? '+' : ''}${elv.toFixed(0)}°`, tg.x + 2 + CW * 2, tg.y + 34);
+    kv('접근률', `${clo.toFixed(1)} km/s`, tg.x + 2, tg.y + 58,
       clo > 0.05 ? '#8affc1' : DIM);
-    kv('DIA', `${((t.radius || 0) * 2).toFixed(0)} km`, tg.x + 2 + CW, tg.y + 58);
-    kv('SIG', t.scanned ? 'RESOLVED' : 'PARTIAL', tg.x + 2 + CW * 2, tg.y + 58,
+    kv('직경', `${((t.radius || 0) * 2).toFixed(0)} km`, tg.x + 2 + CW, tg.y + 58);
+    kv('신호', t.scanned ? '해상' : 'PARTIAL', tg.x + 2 + CW * 2, tg.y + 58,
       t.scanned ? '#8affc1' : AM);
 
     /* Bearing tape, across the bottom of the box. Ninety degrees either side of
@@ -709,7 +709,7 @@ function drawMain(g, game, ctx) {
     g.text('AIM AT A WORLD TO DESIGNATE', tg.x + 2, tg.y + 21,
       { size: 6.5, color: DIM, track: 1.4 });
     for (let i = 0; i < 6; i++) {
-      kv(['RANGE', 'BEARING', 'ELEV', 'CLOSURE', 'DIA', 'SIG'][i], '- - -',
+      kv(['거리', '방위', '고도', '접근률', '직경', '신호'][i], '- - -',
         tg.x + 2 + (i % 3) * 69, tg.y + 34 + Math.floor(i / 3) * 24, DIM);
     }
   }
@@ -1170,9 +1170,9 @@ function drawContacts(g, game, ctx) {
   const lg = g.group(222, 21, 204, 108, 'CONTACTS  ·  RANGE ORDER');
   {
     g.text('ID', lg.x + 2, lg.y + 6, { size: 4.5, color: DIM, track: 0.8 });
-    g.text('RANGE', lg.x + 134, lg.y + 6, { size: 4.5, color: DIM, align: 'right', track: 0.8 });
+    g.text('거리', lg.x + 134, lg.y + 6, { size: 4.5, color: DIM, align: 'right', track: 0.8 });
     g.text('BRG', lg.x + 160, lg.y + 6, { size: 4.5, color: DIM, align: 'right', track: 0.8 });
-    g.text('SIG', lg.x + 190, lg.y + 6, { size: 4.5, color: DIM, align: 'right', track: 0.8 });
+    g.text('신호', lg.x + 190, lg.y + 6, { size: 4.5, color: DIM, align: 'right', track: 0.8 });
     for (let i = 0; i < 8; i++) {
       const y = lg.y + 16 + i * 10.5;
       const it = list[i];
@@ -1224,7 +1224,7 @@ function drawContacts(g, game, ctx) {
     const log = [
       ['ARR', 'PASSIVE SWEEP NOMINAL'],
       ['TRK', near ? `${String(near.b.name).toUpperCase().slice(0, 14)}  ${fmtDist(near.d)}` : 'NO CONTACTS'],
-      ['SIG', unres ? `${unres} UNRESOLVED IN SYSTEM` : 'ALL SIGNALS RESOLVED'],
+      ['신호', unres ? `${unres} UNRESOLVED IN SYSTEM` : 'ALL SIGNALS RESOLVED'],
       ['IFF', 'NO RESPONSE  ·  40 000 y'],
       ['CAL', `GAIN ${(0.62 + 0.03 * Math.sin(t * 0.2)).toFixed(2)}  NF 1.4 dB`],
     ];

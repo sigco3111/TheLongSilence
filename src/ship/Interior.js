@@ -1478,8 +1478,8 @@ export function buildInterior(assets = {}) {
      behind them stay welded emissives at a fraction of the old gain, so the
      lamp still throws a little light onto the bezel rail. */
   {
-    const LEG = [['HULL', 0x9fd8ff, 1], ['PWR BUS', 0x9fd8ff, 1], ['MASTER CAUTION', 0xffb060, 1],
-      ['FOLD DRV', 0x9fd8ff, 0], ['NAV LOCK', 0x9fd8ff, 1], ['SCAN ARR', 0xffb060, 0]];
+    const LEG = [['선체', 0x9fd8ff, 1], ['전력', 0x9fd8ff, 1], ['주 경고', 0xffb060, 1],
+      ['폴드', 0x9fd8ff, 0], ['항법', 0x9fd8ff, 1], ['스캔', 0xffb060, 0]];
     const cv = document.createElement('canvas');
     cv.width = 6 * 248; cv.height = 64;
     const c = cv.getContext('2d');
@@ -1495,12 +1495,12 @@ export function buildInterior(assets = {}) {
       c.fillStyle = gr; c.fillRect(x, 0, 248, 64);
       c.fillStyle = 'rgba(0,0,0,0.55)'; c.fillRect(x, 0, 248, 3); c.fillRect(x, 61, 248, 3);
       c.fillRect(x, 0, 3, 64); c.fillRect(x + 245, 0, 3, 64);
-      c.font = '700 26px "Futura", "Avenir Next Condensed", "Arial Narrow", Arial, sans-serif';
+      c.font = '700 26px "Pretendard", "Futura", "Avenir Next Condensed", "Arial Narrow", Arial, sans-serif';
       c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillStyle = on ? '#1a1b1d' : '#2a2c2f';
       const parts = txt.split(' ');
       if (parts.length > 1 && txt.length > 8) {
-        c.font = '700 22px "Futura", "Avenir Next Condensed", "Arial Narrow", Arial, sans-serif';
+        c.font = '700 22px "Pretendard", "Futura", "Avenir Next Condensed", "Arial Narrow", Arial, sans-serif';
         c.fillText(parts[0], x + 124, 20); c.fillText(parts.slice(1).join(' '), x + 124, 44);
       } else c.fillText(txt, x + 124, 33);
     });
@@ -1683,7 +1683,7 @@ export function buildInterior(assets = {}) {
   if (haveKit) add(buildConsoleDecals());
 
   stations.push({
-    id: 'seat', label: 'TAKE THE HELM', hint: 'Fly the ship',
+    id: 'seat', label: '조타석에 앉기', hint: '함선을 조종합니다',
     // Beside the seat, not behind it: standing on the backrest side meant the
     // sit transition had to pass straight through the shell.
     pos: new THREE.Vector3(0.62, 1.0, -4.72), radius: 1.25,
@@ -1811,7 +1811,7 @@ export function buildInterior(assets = {}) {
      group instead, the whole table is six. */
   mergeStatic(nav);
   stations.push({
-    id: 'nav', label: 'STELLAR CARTOGRAPHY', hint: 'Plot a fold',
+    id: 'nav', label: '성도 제작', hint: '폴드 좌표를 잡습니다',
     pos: new THREE.Vector3(0, 1.0, 1.55), radius: 1.15,
     look: new THREE.Vector3(0, 1.1, 2.6),
     holo: nav,
@@ -1888,7 +1888,7 @@ export function buildInterior(assets = {}) {
     add(sbox(0.024, 0.004, 0.640, emissive(0x9fd8ff, 0.75), ...A(-0.145, 0.766, 0.069)));
   }
   stations.push({
-    id: 'archive', label: 'ARCHIVE', hint: 'Review discoveries and records',
+    id: 'archive', label: '기록 보관소', hint: '발견과 기록을 확인합니다',
     pos: new THREE.Vector3(-HW + 1.15, 1.0, 0.95), radius: 1.0,
     look: new THREE.Vector3(-HW + 0.3, 1.35, 0.95),
   });
@@ -1957,7 +1957,7 @@ export function buildInterior(assets = {}) {
      centreline, high, and raking across the sockets and the trunking. */
   spot(-0.95, 2.16, 6.05, -0.10, 1.10, 6.95, 0xffd6b0, 30, 0.85, 1024);
   stations.push({
-    id: 'resonance', label: 'RESONANCE CHAMBER', hint: 'The Cantos',
+    id: 'resonance', label: '공명실', hint: '칸토',
     pos: new THREE.Vector3(0, 1.0, 5.85), radius: 1.1,
     look: new THREE.Vector3(0, 1.3, 6.9),
   });
@@ -2039,7 +2039,7 @@ export function buildInterior(assets = {}) {
     pl(HW - 0.54, 0.96, 4.66, 0xbcd8f0, 2.2, 1.6);
   }
   stations.push({
-    id: 'port', label: 'OBSERVATION PORT', hint: 'Look outside',
+    id: 'port', label: '관측창', hint: '바깥을 봅니다',
     pos: new THREE.Vector3(HW - 1.0, 1.0, 4.3), radius: 0.9,
     look: new THREE.Vector3(HW + 4, 1.35, 4.3),
   });

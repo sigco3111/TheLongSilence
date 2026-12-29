@@ -53,19 +53,19 @@ export class Codex {
 
     const groups = [
       {
-        title: 'SURVEY', items: [
+        title: '탐사', items: [
           { id: 'overview', label: 'Expedition' },
           ...scanned.map((b) => ({ id: 'body:' + b.id, label: b.name })),
         ],
       },
       {
-        title: 'THE CANTOS', items: CANTOS.map((c, i) => ({
+        title: '칸토', items: CANTOS.map((c, i) => ({
           id: 'canto:' + c.id, label: c.title,
           locked: !g.cantos.includes(c.id),
         })),
       },
       {
-        title: 'RECORDS', items: LOGS.map((l) => ({
+        title: '기록', items: LOGS.map((l) => ({
           id: 'log:' + l.id, label: l.title, locked: !g.logsFound.has(l.id),
         })),
       },
@@ -74,7 +74,7 @@ export class Codex {
     this.nav.innerHTML = groups.map((gr) =>
       `<div class="cx-grp">${gr.title}</div>` + gr.items.map((it) =>
         `<button class="cx-item${it.id === this.sel ? ' on' : ''}${it.locked ? ' locked' : ''}"
-           data-id="${it.id}">${it.locked ? '— sealed —' : it.label}</button>`).join('')
+           data-id="${it.id}">${it.locked ? '— 봉인됨 —' : it.label}</button>`).join('')
     ).join('');
 
     this.nav.querySelectorAll('.cx-item').forEach((b) => {
@@ -100,12 +100,12 @@ export class Codex {
         <h1 class="cx-title">THE LONG SILENCE</h1>
         <div class="cx-sub">DEEP SURVEY VESSEL PALE SEEKER · COMMISSION 1101</div>
         <div class="cx-stats">
-          ${stat('SYSTEMS CHARTED', `${visited} / ${total}`)}
-          ${stat('BODIES CATALOGUED', g.discoveries.size)}
-          ${stat('RESONANCE', `${g.state.resonance} / 7`)}
-          ${stat('CURRENT SYSTEM', g.system.star.name)}
-          ${stat('STAR', `${g.system.star.cls} · ${Math.round(g.system.star.temp)} K`)}
-          ${stat('HULL', `${Math.round(g.ship.hull * 100)} %`)}
+          ${stat('탐사한 항성계', `${visited} / ${total}`)}
+          ${stat('등록한 천체', g.discoveries.size)}
+          ${stat('공명', `${g.state.resonance} / 7`)}
+          ${stat('현재 항성계', g.system.star.name)}
+          ${stat('항성', `${g.system.star.cls} · ${Math.round(g.system.star.temp)} K`)}
+          ${stat('선체', `${Math.round(g.ship.hull * 100)} %`)}
         </div>
         <div class="cx-text">
           <p>Forty thousand years ago, nine hundred inhabited worlds fell silent inside a
@@ -144,10 +144,10 @@ export class Codex {
         return `<h1 class="cx-title">${b.name.toUpperCase()}</h1>
           <div class="cx-sub">${s.desc.toUpperCase()} · CLASS ${s.cls}</div>
           <div class="cx-stats">
-            ${stat('EFFECTIVE TEMP', `${Math.round(s.temp)} K`)}
-            ${stat('RADIUS', `${(s.radius / 1000).toFixed(0)} Mm`)}
-            ${stat('LUMINOSITY', `${s.luminosity.toFixed(2)} L☉`)}
-            ${stat('RANGE', fmtDist(d))}
+            ${stat('유효 온도', `${Math.round(s.temp)} K`)}
+            ${stat('반지름', `${(s.radius / 1000).toFixed(0)} Mm`)}
+            ${stat('광도', `${s.luminosity.toFixed(2)} L☉`)}
+            ${stat('거리', fmtDist(d))}
           </div>
           <div class="cx-text"><p>${STAR_INFO[s.cls] || ''}</p></div>`;
       }
@@ -157,9 +157,9 @@ export class Codex {
         return `<h1 class="cx-title">${b.name.toUpperCase()}</h1>
           <div class="cx-sub">${info.label} · NON-NATURAL ORIGIN</div>
           <div class="cx-stats">
-            ${stat('CLASSIFICATION', info.label)}
-            ${stat('RANGE', fmtDist(d))}
-            ${stat('SYSTEM', g.system.star.name)}
+            ${stat('분류', info.label)}
+            ${stat('거리', fmtDist(d))}
+            ${stat('항성계', g.system.star.name)}
           </div>
           <div class="cx-text"><p>${info.text}</p></div>`;
       }
@@ -168,16 +168,16 @@ export class Codex {
       const info = TYPE_INFO[s.type];
       const g0 = (s.radius / 6371) * 1.0;
       return `<h1 class="cx-title">${b.name.toUpperCase()}</h1>
-        <div class="cx-sub">${info.label.toUpperCase()}${b.kind === 'moon' ? ' · SATELLITE' : ''}</div>
+        <div class="cx-sub">${info.label.toUpperCase()}${b.kind === 'moon' ? ' · 위성' : ''}</div>
         <div class="cx-stats">
-          ${stat('RADIUS', `${Math.round(s.radius)} km`)}
-          ${stat('SURFACE GRAVITY', `${g0.toFixed(2)} g`)}
-          ${stat('ORBITAL RADIUS', fmtDist(s.orbitR))}
-          ${stat('AXIAL TILT', `${(s.tilt * 57.3).toFixed(1)}°`)}
-          ${stat('ROTATION', `${(6.283 / Math.abs(s.spinRate) / 3600).toFixed(1)} h`)}
-          ${stat('ATMOSPHERE', s.atmo ? 'PRESENT' : 'NEGLIGIBLE')}
-          ${stat('HYDROSPHERE', (s.type === 'terran' || s.type === 'ocean') ? `${Math.round(s.sea * 100)} %` : 'NONE')}
-          ${stat('RING SYSTEM', s.rings ? 'YES' : 'NO')}
+          ${stat('반지름', `${Math.round(s.radius)} km`)}
+          ${stat('표면 중력', `${g0.toFixed(2)} g`)}
+          ${stat('궤도 반지름', fmtDist(s.orbitR))}
+          ${stat('자전축 경사', `${(s.tilt * 57.3).toFixed(1)}°`)}
+          ${stat('자전 주기', `${(6.283 / Math.abs(s.spinRate) / 3600).toFixed(1)} h`)}
+          ${stat('대기', s.atmo ? '있음' : '미미함')}
+          ${stat('수권', (s.type === 'terran' || s.type === 'ocean') ? `${Math.round(s.sea * 100)} %` : '없음')}
+          ${stat('고리', s.rings ? '있음' : 'NO')}
         </div>
         <div class="cx-text">
           <p>${info.text}</p>
