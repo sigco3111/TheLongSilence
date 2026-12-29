@@ -5,8 +5,14 @@
 
 원작: [achimala/TheLongSilence](https://github.com/achimala/TheLongSilence) (MIT) · 한국어판 배포: **https://sigco3111.github.io/TheLongSilence/**
 
+![조종석에서 바라본 가스 행성](docs/screenshots/01-helm.png)
+*조종석에 앉아 고리 있는 가스 행성을 바라보는 화면. 계기판과 안내 문구까지 한국어로 나옵니다.*
+
 
 ---
+
+![부팅 화면](docs/screenshots/00-boot.png)
+*부팅 점검 화면도 한국어입니다.*
 
 ## 어떤 게임인가
 
@@ -25,6 +31,12 @@
 
 
 ---
+
+![궤도 밖에서 본 함선과 행성](docs/screenshots/02-orbit.png)
+*외부 시점. 행성 궤도에서 함선과 주변 함대 표식을 함께 봅니다.*
+
+![행성 표면 착륙 후](docs/screenshots/03-surface.png)
+*표면에 내려선 뒤. 연구소 중계가 임무 지시를 한국어로 전합니다.*
 
 ## 조작
 
