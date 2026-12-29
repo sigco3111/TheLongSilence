@@ -8,6 +8,8 @@ import { realpathSync } from 'node:fs';
 const nm = (() => { try { return realpathSync('node_modules'); } catch { return 'node_modules'; } })();
 
 export default defineConfig({
+  // 한국어판: GitHub Pages 프로젝트 경로(/TheLongSilence/)에서도 자산이 잡히도록 상대경로로 빌드
+  base: './',
   server: {
     host: '0.0.0.0', port: 5173,
     fs: { allow: [searchForWorkspaceRoot(process.cwd()), nm] },
