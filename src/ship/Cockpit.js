@@ -1284,15 +1284,15 @@ function drawRadarLabel(g, game, ctx) {
 
 function drawArchiveIdle(g, game, ctx) {
   const { w, h } = g;
-  g.header('INSTITUTE ARCHIVE', 22, 40, w - 44);
+  g.header('연구소 기록보관소', 22, 40, w - 44);
   g.text('THE LONG SILENCE', 22, 108, { size: 34, color: VAL, track: 4 });
   g.text('COMMISSION 1101 · PALE SEEKER', 22, 138, { size: 15, color: AM, track: 2.4 });
 
   const rows = [
-    ['SYSTEMS CHARTED', `${game.galaxy.filter((s) => s.visited).length} / ${game.galaxy.length}`],
-    ['BODIES CATALOGUED', String(game.discoveries.size)],
-    ['RECORDS RECOVERED', String(game.logsFound.size)],
-    ['CANTOS ATTUNED', `${game.state.resonance} / 7`],
+    ['탐사한 항성계', `${game.galaxy.filter((s) => s.visited).length} / ${game.galaxy.length}`],
+    ['등록한 천체', String(game.discoveries.size)],
+    ['복원한 기록', String(game.logsFound.size)],
+    ['조율한 칸토', `${game.state.resonance} / 7`],
   ];
   let y = 196;
   for (const [k, v] of rows) {
@@ -1301,5 +1301,5 @@ function drawArchiveIdle(g, game, ctx) {
     g.line(22, y + 10, w - 22, y + 10, DIM, 1, 0.25);
     y += 42;
   }
-  g.text('PRESS  E  TO OPEN', w / 2, h - 26, { size: 15, color: AM, align: 'center', track: 4 });
+  g.text('E 를 눌러 열기', w / 2, h - 26, { size: 15, color: AM, align: 'center', track: 4 });
 }
