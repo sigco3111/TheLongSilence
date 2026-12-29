@@ -1,208 +1,108 @@
-# THE LONG SILENCE
+# 더 롱 사일런스 (THE LONG SILENCE) — 한국어판
 
-A procedural space-exploration game that runs in a browser tab. WebGL2, and
-nothing downloaded — every star, world, ring system, nebula and derelict is
-generated from a seed and shaded by hand-written GLSL. The one exception is the
-ground under your boots: its materials, its stones and its leaves are authored
-by an image model and by Blender, through the scripts in `tools/`, and shipped
-as images and one small GLB. Nothing in the game is a photograph or a
-third-party file.
+> 34 km 우주 거주지가 아니라, **80광년 안의 900개 세계가 나흘 만에 조용해진** 뒤의 이야기.
+> 조사선 **펠 시커(PALE SEEKER)** 를 몰고 항성계를 도색하고, 행성에 내려 걸어다니는 브라우저 우주 탐사 게임입니다.
 
-```
-npm install
-npm run dev        # http://localhost:5173
-npm run build      # static bundle in dist/
-```
+원작: [achimala/TheLongSilence](https://github.com/achimala/TheLongSilence) (MIT) · 한국어판 배포: **https://sigco3111.github.io/TheLongSilence/**
+
+![조종석에서 바라본 가스 행성](docs/screenshots/01-helm.png)
+*조종석에 앉아 고리 있는 가스 행성을 바라보는 화면. 계기판 라벨까지 한국어로 나옵니다.*
 
 ---
 
-## The game
+## 어떤 게임인가
 
-Forty thousand years ago nine hundred inhabited worlds inside an eighty
-light-year volume fell silent in four days. No debris, no radiation signature,
-no sign of violence. The Choir left their cities lit, their orbits tidy, their
-archives open — and seven instruments standing in seven systems.
+사만 년 전, 80광년 부피 안의 900개 거주 세계가 나흘 만에 동시에 조용해졌습니다. 잔해도, 방사능 흔적도, 폭력의 징후도 없이. 콰이어(The Choir)는 도시의 불을 켜 두고, 궤도를 정돈한 채, 기록보관소를 열어 둔 채 사라졌습니다. 일곱 개의 항성계에 **공명기(Resonator)** 일곱 기를 남기고서요.
 
-You fly the survey vessel *Pale Seeker*. Chart systems, scan what you find,
-and attune to the Resonators; each one yields a Canto and pushes the drive a
-little further. All seven opens the Aperture.
+플레이어는 조사선 펠 시커의 승무원입니다. 항성계를 도색하고, 찾은 천체를 스캔해 목록에 올리고, 공명기를 조율해 **칸토(Canto)** 를 하나씩 모읍니다. 일곱을 모두 모으면 **아페르투라(Aperture)** 가 열립니다.
 
-### Controls
+- **절차 생성 우주** — 모든 항성·행성·고리·성운·폐선이 시드에서 생성됩니다. 같은 시드는 언제나 같은 우주를 만듭니다.
+- **끊김 없는 착륙** — 궤도에서 보이던 그 행성에 그대로 내려설 수 있습니다. 로딩 화면이 없습니다.
+- **함내 도보** — 조타석, 항법 탁자, 기록보관소, 공명실, 관측창이 있는 거주 구역을 직접 걸어다니고 앉습니다.
+- **비행 모델** — 관성 비행, 자세 제어, 자동 항법, 폴드 드라이브(항성계 간 이동). 폴드 속도는 가장 가까운 질량까지의 거리에 반비례해서, 접근할수록 스스로 감속합니다.
+- **관측과 기록** — 스캔으로 천체 분류·대기·수권·고리·자전을 읽고, 폐선 기록과 칸토를 기록보관소에 모읍니다.
+- **교신** — 화물선·파발선·정비선·연구소 초계선·교통 관제가 항성계를 오가며 말을 겁니다.
 
-| | Desktop | Touch |
-|---|---|---|
-| Steer | mouse (click to capture) or arrow keys | left stick |
-| Roll | `Q` / `E` | right stick, horizontal |
-| Throttle | `W` / `S`, or scroll | right stick vertical, or `+` / `−` |
-| Boost | `Shift` | `BST` |
-| Scan | hold `F` | hold `SCAN` |
-| Land / lift off | `L` | — |
-| Fold drive | `J` | `FOLD` |
-| Star map | `M` | `MAP` |
-| Archive | `Tab` | `ARC` |
-| Full stop | `X` | — |
-| Camera | `V` | — |
-| Frame stats | `P` | — |
+![궤도 밖에서 본 함선과 행성](docs/screenshots/02-orbit.png)
+*외부 시점. 행성 궤도에서 함선과 주변 함대 표식을 함께 봅니다.*
 
-Fold speed scales with distance from the nearest mass, so an approach
-decelerates itself and drops you out just clear of the surface. Interstellar
-transit is initiated from the star map and costs drive charge by distance.
+![행성 표면 착륙 후](docs/screenshots/03-surface.png)
+*표면에 내려선 뒤. 연구소 중계가 임무 지시를 한국어로 전합니다.*
+
+![함내 기록보관소](docs/screenshots/06-archive.png)
+*거주 구역의 기록보관소 단말. 수집한 칸토와 기록, 조율 진행도를 확인합니다.*
 
 ---
 
-## How it renders
+## 조작
 
-**Scale and precision.** One world unit is one kilometre. Systems span millions
-of units while the ship is 0.1 units long, so the world uses a *floating
-origin* — the ship sits at (0,0,0) and everything else is positioned relative
-to it each frame — plus a logarithmic depth buffer. Custom `ShaderMaterial`s
-opt into log depth by hand (`LOGD_*` chunks in `src/gfx/glsl/noise.js`); miss
-that and two concentric spheres z-fight into triangular confetti.
+| 키 | 동작 |
+|---|---|
+| `W` `A` `S` `D` + 마우스 | 이동 · 시선 |
+| `Shift` | 달리기 |
+| `Space` | 점프 |
+| `E` | 사용 / 탑승 / 내리기 / 일어나기 |
+| `L` | 착륙 / 이륙 |
+| `F` (길게) | 스캔 |
+| `T` | 목표 지정 |
+| `G` | 자동 항법 (접근) |
+| `J` | 폴드 (항성계 이동) |
+| `M` | 성도(홀로맵) |
+| `Tab` | 기록보관소 |
+| `V` | 시점 전환 (조종석 ↔ 외부) |
+| `RMB` | 시선 고정 (프리룩) |
+| `Esc` | 패널 닫기 |
 
-**Planets are baked, not evaluated.** Twenty-odd octaves of simplex per pixel
-per frame is not survivable on a phone, so each solid world is rendered once
-into a cubemap holding linear albedo in RGB and terrain height in A. The
-runtime shader is three texture taps for normals plus lighting. Cubemaps rather
-than equirectangular maps: no pole pinch, no seam. The nearest world gets
-re-baked at 1024²/face; everything else sits at 256².
-
-**Atmospheres are single-scattering raymarches** through a spherical shell in
-planet-radius object space, with Rayleigh coefficients set from real optical
-depths (~0.05/0.10/0.23 at zenith) and a soft planetary penumbra on the light
-ray so twilight fades instead of ending at a line.
-
-**Auto exposure** runs entirely on the GPU: a 64² luminance reduction to 8² to
-1², then a ping-pong adaptation target. The metric is a *sqrt* mean — a log
-mean is the textbook choice but space frames are 90% black sky and the log of
-near-zero drags the average to nothing, blowing out every shot.
-
-**Post** is hand-rolled: bright prefilter → six-level dual-filter bloom with
-attenuated wide mips → anamorphic streak → god rays and lens ghosts → composite
-(radial blur, chromatic aberration inside the sampler, AgX tonemap, grain,
-dither) → FXAA.
-
-**Performance** holds 60fps by trading resolution, never features: the engine
-watches frame time and moves the render scale between 0.62× and 2×.
+터치 기기에서는 화면 하단 버튼(사용·달리기·스캔·자동·폴드)으로 대체됩니다.
 
 ---
 
-## Layout
+## 실행
 
-```
-src/
-  core/       Engine (renderer, quality tiers, frame loop), Input
-  gfx/        PostFX, Sky (nebula cubemap + HDR star field), cube baking,
-              greeble (the shared construction + surfacing kit), GLSL
-  world/      generate (seeded universe), Planet, Star, Surface (the ground),
-              Fleet (traffic), Station, Structures, Asteroids, Dust, shaders
-  ship/       Ship — procedural hull with injected panel-line PBR, flight model
-  game/       Game (world state, scanning, fold, floating origin), Director
-              (cutscenes), encounters, lore
-  ui/         HUD, Codex, StarMap, stylesheet
-  audio/      procedural WebAudio drone and engine
-tools/        browser verification: survey.mjs, play.mjs, probe.mjs, sheet.mjs
-```
+- **웹**: https://sigco3111.github.io/TheLongSilence/ — 설치·가입 없이 실행됩니다. WebGL2가 필요하고, 데스크톱 Chrome/Edge + 외장 그래픽을 권장합니다.
+- **로컬 빌드**
+  ```bash
+  npm install
+  npm run dev     # http://localhost:5173
+  npm run build   # dist/ 에 정적 번들
+  ```
 
-**One kit builds everything.** `gfx/greeble.js` owns the plate-seam law, the
-weathering, the sun-bleaching, the grazing rim term and the five base materials,
-and the player's hull, every freighter, every station and every derelict are
-surfaced by it. Parts bake their transforms into their geometry and are welded
-per material, so panel lines run continuously across part boundaries and a
-hundred pieces cost six draws.
+---
 
-**Traffic is on a schedule, not a simulation.** Craft follow analytic paths
-keyed to the clock, so they are exactly where they belong after a fold jump or a
-two-minute pause. Each carries a *beacon* — a quad sized from view depth to hold
-a constant few pixels — because sixty metres of hull four million kilometres
-away is far below one, and a moving spark is what makes a system read as busy.
+## 한국어판에서 한 일
 
-**The ground is a separate scene.** Orbit needs a whole planet with no visible
-geometry; standing on one needs ten kilometres of terrain with no visible
-sphere. `world/Surface.js` is a radial grid whose rings grow exponentially,
-displaced by the same terrain law the orbital bake uses, bent down by the
-planet's real radius, and hazed by the same scattering coefficients as the
-atmosphere shell above it.
+- **서사·설정 텍스트 전체 번역** — 칸토 7편(제목·부제·본문·인용), 폐선/탐사선 기록 4편, 행성형 9종·항성 9종·이상현상 4종 도감 설명, 인트로 대사.
+- **UI 전체 번역** — HUD, 기록보관소(코덱스), 조종석 계기판(RANGE/BEARING/CLOSURE 등), 성도 라벨, 튜토리얼 지시문, 교신 대사와 함선 표기, 콘솔 각인, 부팅 화면.
+- **한글 폰트 내장** — 원작 폰트가 라틴 전용이라 [Pretendard](https://github.com/orioncactus/pretendard)(OFL) 웹폰트를 저장소에 넣고, 캔버스로 그리는 계기판 폰트 스택에도 함께 지정했습니다.
+- **원작 보존** — 원본 README는 `README.en.md`로, 원본 코드 구조·식별자·시드 체계는 그대로 두었습니다. 저장 키와 생성 규칙을 건드리지 않았습니다.
 
-**The ground is dressed in generated materials.** Thirteen PBR sets
-(`public/models/mat_*`), each a photographic albedo generated by an image
-model with height, normal, roughness and occlusion derived from it in numpy
-(`tools/gen_material.py`, `tools/matlib.py`), seam-fixed in the gradient
-domain. A world picks four by type — bare rock, its loose set and two accents
-— and the terrain shader blends them by *height*, so sand pools in the hollows
-of the rock and the rock's crests break through, samples the mid and macro
-octaves stochastically so no tile ever shows its period, and retints the
-albedo about each world's palette so one image serves an oxide desert and a
-bone one. The stones are eight carved variants at three LODs from
-`tools/build_rocks.py`, the leaves and bark are generated atlases.
+남은 영문: 함선 함급 코드(IS-1101 등), 일부 장식 각인의 약어, 3D 모델 텍스처에 그려진 글자.
 
-**Everything standing on the ground is placed once per instance.** A tuft, a
-tree and a stone each ask the height field where the surface is, which way it
-faces, whether the habitat rules let them exist and whether they are in the
-sun's shadow — and every vertex of every instance used to ask again. A
-placement pass now answers per instance into three small float textures each
-frame, and the vertex shaders fetch their texel by instance id. It took the
-worst landed frame from 50 ms to 13 at 5.7 megapixels.
+---
 
-**The hull is carved, not assembled.** `tools/build_hull.py` lofts the Pale
-Seeker in headless Blender — a stepped octagonal body from a faceted bow to a
-deep stern, panel bays and troughs cut into the skin, a swept sail, booms
-carrying faceted drive pods with real bells — and exports one GLB joined per
-material and named for the game's paint buckets. `ship/hull.js` takes those
-meshes in place of its procedural masses, keeps everything functional it
-already built (gear, radiator vanes, dish, lamps, plumes), and surfaces the
-lot with the same position-driven plating, bleach, soot and decals, baking
-occlusion from the geometry after load. No textures ship with the hull.
+## 구현된 시스템 (코드 기준)
 
-**The cabin air is a medium.** A half-resolution volumetric pass marches the
-canopy sun's shadow map through a thin haze, so the light that comes in
-through the glazing is visible as shafts cut by the frame, and the practicals
-glow in the air rather than only on the ceiling (`PostFX` VOLUME_FRAG). The
-panels are bone and pale grey over a dark deck, lit warm from above and cool
-from below.
+- **렌더링** — three.js 위에 직접 작성한 WebGL2 파이프라인. 41개 모듈, 약 4.3만 줄.
+  - **플로팅 오리진**: 1 월드 단위 = 1 km. 함선이 매 프레임 원점에 있고 나머지를 상대 좌표로 배치해, 수백만 단위 거리에서도 z-파이팅 없이 그립니다.
+  - **로그 뎁스 버퍼**: 커스텀 `ShaderMaterial`이 `LOGD_*` 청크를 직접 opt-in 합니다.
+  - **포스트프로세스**: HDR 타깃 + MSAA + FXAA, 톤매핑, AO 체인(깊이 선형화 + 하프레스 AO + 2회 블러).
+- **행성 생성** — 시드 기반 지형·기후·수권·대기·고리 생성. 표면은 청크 스트리밍으로 이어 붙고, 궤도에서 본 지형과 착륙 후 지형이 같은 함수에서 나옵니다.
+- **비행·물리** — 관성 이동, 자세 제어, 항성 중력 근접 판정, 자동 항법(접근·정지), 착륙/이륙 시퀀스.
+- **함내 공간** — 거주 구역·조종석·공명실·관측창의 실제 3D 인테리어. 좌석 상호작용, 스테이션별 상호작용 프롬프트.
+- **계기판** — 조종석 콘솔과 기록보관소 화면을 캔버스 2D로 실시간 드로잉(거리·방위·고도·접근률·직경·신호, 스캔 진행률).
+- **오디오** — Web Audio 기반 엔진음·환경음·교신.
 
-**The cabin is lit by what is outside it.** The star reaches the flight deck
-through the canopy as a shadow-casting light whose map is rebuilt only when the
-hull has turned, so the canopy frame's bars sweep the console as you bank; the
-nearest lit world adds planet-shine in its own colour; and a few hundred dust
-motes drift through the cove light (`ship/CabinDust.js`). The nav table is a
-carved kit piece (`tools/build_navtable.py`) and the flight controls follow
-the stick, throttle and pedal inputs.
+---
 
-**The deep sky is a galaxy, not a black rectangle.** The baked background
-(`gfx/Sky.js`) carries a Milky Way with a dark rift and a bulge, hashed
-unresolved star haze at three cell sizes, isolated emission complexes with
-ionised cores and a few distant galaxies. The camera has a front element:
-generated lens dirt lifts the veiling glare where the frame is bright, and the
-ghosts are images of a seven-blade iris.
+## 검증한 것 / 검증하지 못한 것
 
-**The screen layer is designed.** A generated logotype, a boot sequence that
-ticks in as the loader reaches each subsystem, a bracketed frame the HUD sits
-inside, and an archive that is a tilted glass pane standing in the cabin rather
-than a wall over it.
+- 확인함: 정적 빌드 및 GitHub Pages 배포, 부팅, 조종석·외부 시점, 행성 표면 착륙과 도보, 함내 도보와 기록보관소 화면, 한국어 문자열 출력.
+- 확인하지 못함: 일곱 공명기를 모두 모으는 엔드게임, 장시간 비행에서의 성능, 모바일 실기기. 제작 환경이 소프트웨어 렌더링이라 프레임 측정은 의미가 없었습니다.
 
-## Verification
+---
 
-```
-node tools/play.mjs        # 17 interaction assertions (flight, scan, fold, jump)
-node tools/survey.mjs      # screenshots every set-piece, reports fps/draws
-node tools/probe.mjs "<js>" --shot out.png     # one expression, one frame
-node tools/sheet.mjs a.png b.png --out s.png   # contact sheet — judge a set at once
-node tools/levels.mjs shots/*.png              # tone statistics per frame
-node tools/judgeset.mjs                        # rebuild the review set in shots/judge/
-```
+## 라이선스와 크레딧
 
-`levels.mjs` is the one that stops arguments. "It looks flat" is not
-actionable; "0.00% of pixels clip and the 99th percentile is 165" is, and that
-is exactly what the game measured before the highlight range was fixed.
-
-Every tool boots through `tools/boot.mjs`, which exists because the dev server
-hot-reloads on any source edit: a capture that started before the reload
-finishes happily and screenshots the title card, with a plausible frame rate
-printed next to it. It verifies the overlay is actually gone and starts over if
-it is not, and the multi-shot tools re-check between shots.
-
-Phones are turned away at the door with a short message rather than served a
-reduced build — every feature worth looking at here is one a handset cannot
-afford, and a bad first impression is worse than none.
-
-Both drive a real headed Chromium with GPU rasterisation against `npm run dev`.
+- 원작 코드·디자인·서사: **achimala** — [TheLongSilence](https://github.com/achimala/TheLongSilence), MIT License.
+- 한국어 번역·폰트 적용: sigco3111 (비공식 한국어판). 문제가 있으면 알려 주세요.
+- 한글 폰트: Pretendard (SIL Open Font License 1.1).
